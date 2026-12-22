@@ -7,7 +7,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#1c2030;font
 .b:active{transform:translateY(4px);box-shadow:0 2px 0 #0c0e16}
 .luce{animation:luce .8s infinite alternate}@keyframes luce{to{box-shadow:0 0 34px 14px #ffc21a}}
 #casa{left:12px;top:12px;width:72px;height:64px;background:#ffc21a}
-#muto,#stop{top:12px;width:72px;height:64px}#muto{right:96px}#stop{right:12px;background:#e5342b}
+#muto,#stop{top:12px;width:72px;height:64px}#sapere{position:fixed;left:50%;top:32vh;transform:translateX(-50%);display:none;align-items:center;gap:14px;background:#F4F5E4;border:5px solid #1c2030;border-radius:24px;padding:12px 18px;z-index:6}#sapere>svg,#sapere>img{width:min(230px,26vw);max-height:34vh;height:auto}#sapere .lume{width:min(70px,8vw)}#muto{right:96px}#stop{right:12px;background:#e5342b}
 #tappe{position:fixed;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:8px;align-items:flex-end;z-index:4}
 #quanto{font-size:22px;font-weight:800;color:#F4F5E4;margin-left:8px;text-shadow:0 2px 0 #0c0e16;font-style:normal}
 #tappe i{width:24px;height:18px;border:3px solid #1c2030;border-radius:6px;background:#F4F5E4}
@@ -37,6 +37,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#1c2030;font
 </style></head><body>
 <div id="tappe"></div>
 <div id="bolla"></div>
+<div id="sapere"></div>
 <div id="legge"></div>
 <div id="pericolo"></div>
 <div id="tre"></div>
@@ -65,7 +66,7 @@ const HOME_URL = 'https://valerioquatrano.github.io/giochi-junior/';
 const $ = id => document.getElementById(id);
 
 /* ---------- frasi: tutto ciò che compare è anche detto a voce (voci/, vedi genera-voci.py) ---------- */
-const VOCEG = /*VOCEG*/{"Hai sbagliato.": "e-2cc11e0f67.mp3", "Bravo! Hai fatto bene.": "e-6028b185c9.mp3", "Benvenuto! La battaglia dei robot!": "e-57b7ffff00.mp3", "Tre, due, uno... via!": "e-5d9093b3b1.mp3", "Ora monta il tuo robot!": "e-6f3d72b72e.mp3", "Ogni pezzo cambia come combatte il robot.": "e-623fffdda6.mp3", "Guarda il tuo robot nell'arena!": "e-d79e31a4ef.mp3", "Guarda: clic sul pavimento, e il robot va lì.": "e-60ce19b550.mp3", "Se sei vicino, premi la barra spaziatrice.": "e-29b98fa91f.mp3", "Tocca a te! Clicca il pavimento, poi premi spazio.": "e-dfd9d71911.mp3", "Aggiungi un altro pezzo!": "e-f6d1b0562e.mp3", "Adesso il nemico si muove. Colpiscilo!": "e-baf0110aa4.mp3", "Nelle gare vere, i costruttori montano pezzi ai robot.": "e-31d3a4e97d.mp3", "La rotella piccola gira piano, ma spinge forte.": "e-c2bb2aacd0.mp3", "Chi pesa di più si sposta di meno.": "e-adc9308826.mp3", "I dentini fanno presa: così non scivoli.": "e-088758d71b.mp3", "Prima, il robot senza il pezzo.": "e-17f8ee9e52.mp3", "Adesso, lo stesso robot col pezzo.": "e-349c28b7ad.mp3", "Hai perso. Cambia un pezzo. Poi colpisci con spazio.": "e-106bff1e4f.mp3", "Monta il tuo robot come vuoi.": "e-abcbd29f03.mp3", "Premi il tasto verde per combattere.": "e-54a904928c.mp3", "Premi la freccia per andare avanti.": "e-c3f98ce5cf.mp3", "Ultima sfida: tre nemici di fila!": "e-ac0e65199a.mp3", "Hai vinto il torneo! Chiama l'insegnante!": "e-442762d2f4.mp3", "Il garage è tutto tuo!": "e-14bb0dace5.mp3", "Prova tutti i pezzi che vuoi!": "e-6ba2b1e292.mp3", "Hai perso. Cambia un pezzo e riprova.": "e-43db67e165.mp3", "Lo hai rovesciato!": "e-aebc47535c.mp3", "Gli hai rotto il robot!": "e-b9dbfd0fef.mp3", "Tempo finito: avevi più vita tu.": "e-a60d69344d.mp3", "Sei finito a testa in giù!": "e-b1eed8449f.mp3", "Ti ha rotto il robot.": "e-0d4b0243b8.mp3", "Tempo finito: aveva più vita lui.": "e-769d673f1c.mp3", "Ruota piccola: va piano, ma spinge più forte.": "e-80b2ad6592.mp3", "Ruota grande: va veloce, ma spinge meno.": "e-3cd76a29b2.mp3", "Gomme lisce: sul duro tengono, sulla sabbia scivolano.": "e-4846250651.mp3", "Coi dentini, sulla sabbia non scivoli.": "e-33bade31f6.mp3", "Più pesi, meno ti spostano. Ma vai piano.": "e-29704cd7ef.mp3", "Peso in basso: è difficile rovesciarti.": "e-03686035a6.mp3", "Col martello in alto picchi di più, ma ti rovesci.": "e-2ee53579d4.mp3", "Base larga: non ti rovesci, ma giri piano.": "e-c608df81f6.mp3", "Base stretta: giri svelto, ma ti rovesci.": "e-8531f8a7a8.mp3", "La gomma assorbe il colpo e lo fa rimbalzare.": "e-1a07c481a6.mp3", "Lama piccola: colpisce subito, ma poco.": "e-3bff3d1484.mp3", "Lama grande: prende energia piano, poi colpisce forte.": "e-179174d2c8.mp3", "Il martello cade dall'alto e picchia forte.": "e-63780a768b.mp3", "Lo scivolo manda in alto i colpi di fronte.": "e-3552829367.mp3", "La punta mette tutta la forza in un punto.": "e-10439dd806.mp3", "Ecco Schiacciasassi: è pesante e spinge.": "e-03b9393748.mp3", "Ecco Batti Batti: picchia col martello.": "e-043e79f05b.mp3", "Ecco Scivolone: prova a rovesciarti.": "e-7809b19b81.mp3", "Ecco Polverone: nell'arena c'è la sabbia.": "e-944c64cfb0.mp3", "Ecco Chiodo Fisso: è lento, ma duro.": "e-e2c0a92791.mp3", "Ecco Sfondatutto: arriva sempre dritto.": "e-671cc9e749.mp3", "Ecco Trottola: è leggera e scappa.": "e-868766bd1f.mp3", "Ecco Lucidone: il pavimento è liscio.": "e-0e31fcb8ac.mp3", "Ecco Re Bullone: colpisce spesso.": "e-726c77c106.mp3"}/*FINE*/;
+const VOCEG = /*VOCEG*/{"Hai sbagliato.": "e-2cc11e0f67.mp3", "Bravo! Hai fatto bene.": "e-6028b185c9.mp3", "Benvenuto! La battaglia dei robot!": "e-57b7ffff00.mp3", "Tre, due, uno... via!": "e-5d9093b3b1.mp3", "Ora monta il tuo robot!": "e-6f3d72b72e.mp3", "Ogni pezzo cambia come combatte il robot.": "e-623fffdda6.mp3", "Guarda il tuo robot nell'arena!": "e-d79e31a4ef.mp3", "Guarda: clic sul pavimento, e il robot va lì.": "e-60ce19b550.mp3", "Se sei vicino, premi la barra spaziatrice.": "e-29b98fa91f.mp3", "Tocca a te! Clicca il pavimento, poi premi spazio.": "e-dfd9d71911.mp3", "Aggiungi un altro pezzo!": "e-f6d1b0562e.mp3", "Adesso il nemico si muove. Colpiscilo!": "e-baf0110aa4.mp3", "Nelle gare vere, i costruttori montano pezzi ai robot.": "e-31d3a4e97d.mp3", "La rotella piccola gira piano, ma spinge forte.": "e-c2bb2aacd0.mp3", "Chi pesa di più si sposta di meno.": "e-adc9308826.mp3", "I dentini fanno presa: così non scivoli.": "e-088758d71b.mp3", "Prima, il robot senza il pezzo.": "e-17f8ee9e52.mp3", "Adesso, lo stesso robot col pezzo.": "e-349c28b7ad.mp3", "Hai perso. Cambia un pezzo. Poi colpisci con spazio.": "e-106bff1e4f.mp3", "Monta il tuo robot come vuoi.": "e-abcbd29f03.mp3", "Premi il tasto verde per combattere.": "e-54a904928c.mp3", "Premi la freccia per andare avanti.": "e-c3f98ce5cf.mp3", "Ultima sfida: tre nemici di fila!": "e-ac0e65199a.mp3", "Hai vinto il torneo! Chiama l'insegnante!": "e-442762d2f4.mp3", "Il garage è tutto tuo!": "e-14bb0dace5.mp3", "Prova tutti i pezzi che vuoi!": "e-6ba2b1e292.mp3", "Hai perso. Cambia un pezzo e riprova.": "e-43db67e165.mp3", "Lo hai rovesciato!": "e-aebc47535c.mp3", "Gli hai rotto il robot!": "e-b9dbfd0fef.mp3", "Tempo finito: avevi più vita tu.": "e-a60d69344d.mp3", "Sei finito a testa in giù!": "e-b1eed8449f.mp3", "Ti ha rotto il robot.": "e-0d4b0243b8.mp3", "Tempo finito: aveva più vita lui.": "e-769d673f1c.mp3", "Ruota piccola: va piano, ma spinge più forte.": "e-80b2ad6592.mp3", "Ruota grande: va veloce, ma spinge meno.": "e-3cd76a29b2.mp3", "Gomme lisce: sul duro tengono, sulla sabbia scivolano.": "e-4846250651.mp3", "Coi dentini, sulla sabbia non scivoli.": "e-33bade31f6.mp3", "Più pesi, meno ti spostano. Ma vai piano.": "e-29704cd7ef.mp3", "Peso in basso: è difficile rovesciarti.": "e-03686035a6.mp3", "Col martello in alto picchi di più, ma ti rovesci.": "e-2ee53579d4.mp3", "Base larga: non ti rovesci, ma giri piano.": "e-c608df81f6.mp3", "Base stretta: giri svelto, ma ti rovesci.": "e-8531f8a7a8.mp3", "La gomma assorbe il colpo e lo fa rimbalzare.": "e-1a07c481a6.mp3", "Lama piccola: colpisce subito, ma poco.": "e-3bff3d1484.mp3", "Lama grande: prende energia piano, poi colpisce forte.": "e-179174d2c8.mp3", "Il martello cade dall'alto e picchia forte.": "e-63780a768b.mp3", "Lo scivolo manda in alto i colpi di fronte.": "e-3552829367.mp3", "La punta mette tutta la forza in un punto.": "e-10439dd806.mp3", "La rotella piccola spinge forte, ma va piano. Come la bici in salita.": "e-d88950b7be.mp3", "La ruota grande va veloce, ma spinge poco. Come la bici in corsa.": "e-3484444dcb.mp3", "Le gomme lisce tengono bene sul duro. Come le auto da corsa.": "e-63f969a7d4.mp3", "Sulla sabbia le gomme lisce scivolano. Come le scarpe lisce.": "e-6ff7af086f.mp3", "I dentini entrano nella sabbia e spingono. Come il trattore.": "e-68126f301d.mp3", "Chi è pesante è difficile da spostare. Come un armadio.": "e-23ba528853.mp3", "Col peso in basso cadi meno. Come quando ti accucci.": "e-9a3ff04fd7.mp3", "Col peso in alto cadi più facilmente. Come una torre alta.": "e-abebc77503.mp3", "Con la base larga cadi meno. Come a gambe larghe.": "e-cc6bbbdae1.mp3", "Con la base stretta giri svelto, ma cadi. Come su un piede.": "e-76939144c9.mp3", "La gomma si schiaccia e ferma un po' il colpo. Come un cuscino.": "e-3009d512aa.mp3", "La lama piccola gira subito, ma colpisce poco. Come una trottolina.": "e-5a3900160e.mp3", "La lama grande parte piano, poi picchia fortissimo. Come una giostra.": "e-43c7cb58e8.mp3", "Il martello è pesante: quando cade picchia forte. Come sul tamburo.": "e-594c631100.mp3", "Il muso storto fa volare in su i colpi. Come la rampa.": "e-191fb3d314.mp3", "La punta spinge tutto in un posto piccolo. Come la matita.": "e-566ac24b53.mp3", "Ecco Schiacciasassi: è pesante e spinge.": "e-03b9393748.mp3", "Ecco Batti Batti: picchia col martello.": "e-043e79f05b.mp3", "Ecco Scivolone: prova a rovesciarti.": "e-7809b19b81.mp3", "Ecco Polverone: nell'arena c'è la sabbia.": "e-944c64cfb0.mp3", "Ecco Chiodo Fisso: è lento, ma duro.": "e-e2c0a92791.mp3", "Ecco Sfondatutto: arriva sempre dritto.": "e-671cc9e749.mp3", "Ecco Trottola: è leggera e scappa.": "e-868766bd1f.mp3", "Ecco Lucidone: il pavimento è liscio.": "e-0e31fcb8ac.mp3", "Ecco Re Bullone: colpisce spesso.": "e-726c77c106.mp3"}/*FINE*/;
 // <<TESTI
 const SP_SBAGLIATO = "Hai sbagliato.";
 const SP_BRAVO = "Bravo! Hai fatto bene.";
@@ -121,6 +122,25 @@ const F = {
  p_rovescia: "Sei finito a testa in giù!",
  p_rotto: "Ti ha rotto il robot.",
  p_tempo: "Tempo finito: aveva più vita lui."
+};
+/* ingegneria a fine scontro: che cosa fa il pezzo usato, con una cosa che il bambino conosce (Valerio 22/12/2026) */
+const SAPERE = {
+ small: "La rotella piccola spinge forte, ma va piano. Come la bici in salita.",
+ big: "La ruota grande va veloce, ma spinge poco. Come la bici in corsa.",
+ smooth: "Le gomme lisce tengono bene sul duro. Come le auto da corsa.",
+ smooth_sabbia: "Sulla sabbia le gomme lisce scivolano. Come le scarpe lisce.",
+ knob: "I dentini entrano nella sabbia e spingono. Come il trattore.",
+ plate: "Chi è pesante è difficile da spostare. Come un armadio.",
+ low: "Col peso in basso cadi meno. Come quando ti accucci.",
+ high: "Col peso in alto cadi più facilmente. Come una torre alta.",
+ wide: "Con la base larga cadi meno. Come a gambe larghe.",
+ narrow: "Con la base stretta giri svelto, ma cadi. Come su un piede.",
+ bumper: "La gomma si schiaccia e ferma un po' il colpo. Come un cuscino.",
+ smallsaw: "La lama piccola gira subito, ma colpisce poco. Come una trottolina.",
+ bigsaw: "La lama grande parte piano, poi picchia fortissimo. Come una giostra.",
+ hammer: "Il martello è pesante: quando cade picchia forte. Come sul tamburo.",
+ wedge: "Il muso storto fa volare in su i colpi. Come la rampa.",
+ lance: "La punta spinge tutto in un posto piccolo. Come la matita."
 };
 /* le sfide: un nemico vero e un pavimento; nessun pezzo giusto, decide la battaglia */
 const SFIDE = [
@@ -644,6 +664,28 @@ const DISEGNO = {
   lance: QUADRO('<rect x="4" y="26" width="40" height="22" rx="6" fill="#1e88ff"/><circle cx="12" cy="52" r="9" fill="#2a2e36"/><circle cx="36" cy="52" r="9" fill="#2a2e36"/><path d="M44 37H76" stroke-width="7"/><path d="M74 26L98 37L74 48Z" fill="#ff8a1a"/>')
 };
 const faccia = k => DISEGNO[k] || `<img alt="" src="${mini[k] ||= miniatura(k)}">`;
+/* la cosa di tutti i giorni accanto al pezzo: arancione cio' che conta */
+const ruotina = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const bici = `${ruotina(28,54,14)}${ruotina(72,54,14)}<path d="M28 54L44 34H64L50 54H28M44 34L50 54M64 34L72 54M40 30H50M62 28H70" stroke="#ff8a1a" stroke-width="5"/><circle cx="50" cy="54" r="7" stroke="#ff8a1a" stroke-width="6" stroke-dasharray="3 2.5"/>`;
+const omino = gambe => `<circle cx="50" cy="14" r="9" fill="#ff8a1a"/><path d="M50 23V46M30 32H70${gambe}"/>`;
+const COME = {
+  small: QUADRO(`<path d="M4 72L96 40" stroke-width="5"/><g transform="rotate(-19 50 46) translate(0 -22)">${bici}</g>`),
+  big: QUADRO(`<g transform="translate(10 0)">${bici}</g><path d="M2 30H18M2 44H12M2 58H10" stroke="#e5342b"/>`),
+  smooth: QUADRO('<path d="M6 52L12 38H34L46 26H68L78 38H94V52Z" fill="#ff8a1a"/><circle cx="26" cy="54" r="11" fill="#2a2e36"/><circle cx="76" cy="54" r="11" fill="#2a2e36"/><path d="M4 68H96" stroke-width="6"/>'),
+  smooth_sabbia: QUADRO('<path d="M20 26H40L46 42Q76 42 80 54H20Z" fill="#ff8a1a"/><path d="M4 66Q16 56 28 66T52 66T76 66T96 66" stroke="#d9a54a" stroke-width="7"/><path d="M84 34H96M88 46H98" stroke="#e5342b"/>'),
+  knob: QUADRO('<path d="M20 40V14H50L56 40H84V52H20Z" fill="#1e88ff"/><circle cx="34" cy="50" r="18" fill="#2a2e36" stroke="#ff8a1a" stroke-width="7" stroke-dasharray="6 5"/><circle cx="78" cy="56" r="11" fill="#2a2e36"/><path d="M4 70H96" stroke="#d9a54a" stroke-width="7"/>'),
+  plate: QUADRO('<rect x="24" y="6" width="52" height="60" rx="3" fill="#ff8a1a"/><path d="M50 6V66M42 34V40M58 34V40M28 66V73M72 66V73"/>'),
+  low: QUADRO('<circle cx="50" cy="30" r="10" fill="#ff8a1a"/><path d="M50 40L44 54M46 46L66 50M44 54L68 56L62 70M44 54L32 70"/><path d="M8 70H92" stroke-width="5"/>'),
+  high: QUADRO('<g transform="rotate(16 50 68)"><rect x="39" y="46" width="22" height="22" fill="#1e88ff"/><rect x="39" y="24" width="22" height="22" fill="#1e88ff"/><rect x="39" y="2" width="22" height="22" fill="#ff8a1a"/></g><path d="M8 70H92M82 20Q92 32 88 48M82 44L88 50L94 43"/>'),
+  wide: QUADRO(omino('M50 46L24 70M50 46L76 70') + '<path d="M8 72H92" stroke-width="5"/>'),
+  narrow: QUADRO(`<g transform="rotate(14 50 70)">${omino('M50 46V70M50 46L66 58L60 66')}</g><path d="M8 72H92M84 16Q94 28 90 42M84 40L90 45L96 38"/>`),
+  bumper: QUADRO('<path d="M18 22Q50 34 82 22Q74 40 82 60Q50 48 18 60Q26 40 18 22Z" fill="#ff8a1a"/><path d="M50 4V22M42 15L50 24L58 15" stroke="#e5342b"/>'),
+  smallsaw: QUADRO('<path d="M28 26H72L50 66Z" fill="#ff8a1a"/><path d="M50 26V12M50 66V72M14 36Q6 46 16 54M86 36Q94 46 84 54M10 70H90"/>'),
+  bigsaw: QUADRO('<path d="M10 24L50 6L90 24Z" fill="#ff8a1a"/><path d="M50 24V62M22 24V46M78 24V46M14 46H30M70 46H86M16 66H84" /><path d="M36 70Q50 76 64 70M60 66L66 70L60 74" stroke="#e5342b"/>'),
+  hammer: QUADRO('<path d="M22 44V66Q50 78 78 66V44" fill="#ff8a1a"/><ellipse cx="50" cy="44" rx="28" ry="9" fill="#F4F5E4"/><path d="M84 6L58 34" stroke-width="6"/><circle cx="55" cy="37" r="7" fill="#6b7286"/><path d="M32 28L40 36M68 40L78 34M50 20V28" stroke="#e5342b"/>'),
+  wedge: QUADRO('<path d="M10 68H62V36Z" fill="#ff8a1a"/><circle cx="80" cy="14" r="9" fill="#1e88ff"/><path d="M24 56L60 34Q68 28 72 22M64 22L73 21L72 30" stroke="#e5342b"/><path d="M6 70H94"/>'),
+  lance: QUADRO('<path d="M36 6H64V46H36Z" fill="#ff8a1a"/><path d="M36 46L50 68L64 46" fill="#F4F5E4"/><path d="M45 60L50 68L55 60Z" fill="#1c2030"/><path d="M50 6V46"/><path d="M10 70H90M32 62L22 56M68 62L78 56" stroke="#e5342b"/>')
+};
 /* cartello fermo sopra il nemico: com'è fatto */
 const PERICOLO = {
   gear: masso(40,14), t1: '<path d="M14 18H50M8 30H46M14 42H50" stroke-width="5"/><path d="M64 30H104M90 16L106 30L90 44" stroke-width="6"/>',
@@ -711,7 +753,7 @@ function mettiNemico(s){ via(nem); nem = robot(ROSSO, {testa:s.testa}, true); ne
 function puliscoStrisce(){ for(const d of detriti) scene.remove(d.o); detriti.length = 0; }
 /* scontro fermo: i due robot ai loro posti */
 function prepara(k){ const s = SFIDE[liv]; puliscoStrisce(); pavMat.map = TEX[s.pav||'ferro']; mettiMio(k); mettiNemico(s); S = scontro(s.id, k); posa(io, S.p, 0, 0); posa(nem, S.e, 0, 0); }
-function puliscoUI(){ if($('segno')) $('segno').style.display='none'; $('scelte').innerHTML=''; $('officina').innerHTML=''; for(const i of ['officina','titolo','conto','colpo','via','avanti','vm','vn','legge','carico','pericolo','coppa','tre']) $(i).style.display='none'; $('via').className='b'; scenetta = null; calando = null; viaPiedi(); indica(null); manoVia(); bersaglio.visible=false; mira.visible=false; $('colpo').classList.remove('luce','carica'); }
+function puliscoUI(){ if($('segno')) $('segno').style.display='none'; $('scelte').innerHTML=''; $('officina').innerHTML=''; for(const i of ['officina','titolo','conto','colpo','via','avanti','vm','vn','legge','carico','pericolo','coppa','tre','sapere']) $(i).style.display='none'; $('via').className='b'; scenetta = null; calando = null; viaPiedi(); indica(null); manoVia(); bersaglio.visible=false; mira.visible=false; $('colpo').classList.remove('luce','carica'); }
 const vivo = g => g === giro;
 function barre(){ if(!S) return; $('vm').firstChild.style.width = Math.max(0,S.p.hp/S.p.hpMax*100)+'%'; $('vn').firstChild.style.width = Math.max(0,S.e.hp/S.e.hpMax*100)+'%'; }
 
@@ -751,6 +793,23 @@ function colpisci(){
   if(fase==='pratica') manoVia();
   const ev = []; if(scatta(S.p, S.e, ev)){ S.meta = null; reagisci(ev); } else tono(140,.12,'square',.25);
 }
+/* a fine scontro, vinto o perso: l'informazione sul pezzo usato, a turno fra quelli montati */
+const GIRO_PEZZI = ['arma','plate','gear','wheel','weight','largo','paraurti'];
+function pezzoDaSpiegare(){
+  const usati = GIRO_PEZZI.map(t=>mio[t]).filter(Boolean), detti = leggi('arena-sapere');
+  const k = usati.sort((a,b)=>(detti[a]||0)-(detti[b]||0))[0] || 'smooth';
+  detti[k] = (detti[k]||0)+1; localStorage.setItem('arena-sapere', JSON.stringify(detti));
+  const sabbia = (!mio.wheel || mio.wheel==='smooth') && pavMat.map===TEX.sabbia;
+  return k==='smooth' && sabbia ? 'smooth_sabbia' : k;
+}
+async function sapere(g){
+  const k = pezzoDaSpiegare(), c = $('sapere'), pezzo = k.split('_')[0];
+  $('coppa').style.display = 'none'; $('tre').style.display = 'none';
+  c.innerHTML = lampada(true).replace('<svg ', '<svg class="lume" ') + faccia(pezzo) + COME[k]; c.style.display = 'flex';
+  await dici(SAPERE[k]); if(!vivo(g)) return false;
+  await attesa(1200); if(!vivo(g)) return false;
+  return true;
+}
 async function fineScontro(){
   if(modo==='tut2'){ fineLotta2(); return; }
   const vinto = S.esito==='vinto', g = ++giro; fase = vinto?'vinto':'perso'; $('colpo').style.display = $('carico').style.display = 'none'; bersaglio.visible = mira.visible = false;
@@ -759,6 +818,7 @@ async function fineScontro(){
   if(modo==='libero'){
     /* garage libero: niente giusto o sbagliato, poi si torna a montare */
     if(vinto){ await dettoBravo(); if(!vivo(g)) return; }
+    if(!await sapere(g)) return;
     fase = 'ritorno'; $('avanti').style.display='block'; $('avanti').classList.add('luce'); return;
   }
   /* si dice solo cio' che e' successo davvero */
@@ -767,10 +827,12 @@ async function fineScontro(){
     await dettoBravo(); if(!vivo(g)) return;
     await dici(F['v_'+come], 'bene'); if(!vivo(g)) return;
     localStorage.setItem('arena-liv', liv+1); if(!/^t[12]$/.test(SFIDE[liv].id)) $('coppa').style.display = 'block'; liv++; tappe(); liv--; treNemici(liv+1);
+    await attesa(900); if(!vivo(g)) return; if(!await sapere(g)) return;
     if(liv+1>=SFIDE.length){ fine(g); return; }
     fase='avanti'; $('avanti').style.display='block'; $('avanti').classList.add('luce'); dici(F.avanti);
   } else {
     await dici(F['p_'+come], 'male'); if(!vivo(g)) return;
+    if(!await sapere(g)) return;
     const colpito = S.p.dati; garageSfida(); dici(colpito ? F.perso : SP_TUT[16]); /* chi non ha mai colpito: gli si ridice come si fa */
   }
 }
@@ -909,6 +971,7 @@ async function fineLotta2(){
   const g = ++giro; fase = 'vinto'; $('colpo').style.display = $('carico').style.display = 'none'; bersaglio.visible = mira.visible = false; tifo = 1.6; fuoco = 1.8;
   localStorage.setItem('arena-tut','1');
   await attesa(1500); if(!vivo(g)) return; await dettoBravo(); if(!vivo(g)) return;
+  if(!await sapere(g)) return;
   fase = 'avanti'; liv = -1; $('avanti').style.display='block'; $('avanti').classList.add('luce'); dici(F.avanti);
 }
 /* garage libero: un pezzo per tipo; clic sul pezzo montato = si toglie */
