@@ -67,7 +67,7 @@ const HOME_URL = 'https://valerioquatrano.github.io/giochi-junior/';
 const $ = id => document.getElementById(id);
 
 /* ---------- frasi: tutto ciò che compare è anche detto a voce (voci/, vedi genera-voci.py) ---------- */
-const VOCEG = /*VOCEG*/{"Hai sbagliato.": "e-2cc11e0f67.mp3", "Bravo! Hai fatto bene.": "e-6028b185c9.mp3", "Benvenuto! La battaglia dei robot!": "e-57b7ffff00.mp3", "Tre, due, uno... via!": "e-5d9093b3b1.mp3", "Ora monta il tuo robot!": "e-6f3d72b72e.mp3", "Ogni pezzo cambia come combatte il robot.": "e-623fffdda6.mp3", "Guarda il tuo robot nell'arena!": "e-d79e31a4ef.mp3", "Guarda: clic sul pavimento, e il robot va lì.": "e-60ce19b550.mp3", "Se sei vicino, premi spazio per colpire il nemico.": "e-7556cdac43.mp3", "Tocca a te! Clicca il pavimento, poi premi spazio.": "e-dfd9d71911.mp3", "Aggiungi un altro pezzo!": "e-f6d1b0562e.mp3", "Adesso il nemico si muove. Colpiscilo!": "e-baf0110aa4.mp3", "Nelle gare vere, i costruttori montano pezzi ai robot.": "e-31d3a4e97d.mp3", "La rotella piccola gira piano, ma spinge forte.": "e-c2bb2aacd0.mp3", "Chi pesa di più si sposta di meno.": "e-adc9308826.mp3", "I dentini fanno presa: così non scivoli.": "e-088758d71b.mp3", "Prima, il robot senza il pezzo.": "e-17f8ee9e52.mp3", "Adesso, lo stesso robot col pezzo.": "e-349c28b7ad.mp3", "Hai perso. Cambia un pezzo. Poi colpisci con spazio.": "e-106bff1e4f.mp3", "Monta il tuo robot come vuoi.": "e-abcbd29f03.mp3", "Premi il tasto verde per combattere.": "e-54a904928c.mp3", "Premi la freccia per andare avanti.": "e-c3f98ce5cf.mp3", "Ultima sfida: tre nemici di fila!": "e-ac0e65199a.mp3", "Hai vinto il torneo! Chiama l'insegnante!": "e-442762d2f4.mp3", "Il garage è tutto tuo!": "e-14bb0dace5.mp3", "Prova tutti i pezzi che vuoi!": "e-6ba2b1e292.mp3", "Hai perso. Cambia un pezzo e riprova.": "e-43db67e165.mp3", "Lo hai rovesciato!": "e-aebc47535c.mp3", "Gli hai rotto il robot!": "e-b9dbfd0fef.mp3", "Tempo finito: avevi più vita tu.": "e-a60d69344d.mp3", "Sei finito a testa in giù!": "e-b1eed8449f.mp3", "Ti ha rotto il robot.": "e-0d4b0243b8.mp3", "Tempo finito: aveva più vita lui.": "e-769d673f1c.mp3", "Ruota piccola: va piano, ma spinge più forte.": "e-80b2ad6592.mp3", "Ruota grande: va veloce, ma spinge meno.": "e-3cd76a29b2.mp3", "Gomme lisce: sul duro tengono, sulla sabbia scivolano.": "e-4846250651.mp3", "Coi dentini, sulla sabbia non scivoli.": "e-33bade31f6.mp3", "Più pesi, meno ti spostano. Ma vai piano.": "e-29704cd7ef.mp3", "Peso in basso: è difficile rovesciarti.": "e-03686035a6.mp3", "Col martello in alto picchi di più, ma ti rovesci.": "e-2ee53579d4.mp3", "Base larga: non ti rovesci, ma giri piano.": "e-c608df81f6.mp3", "Base stretta: giri svelto, ma ti rovesci.": "e-8531f8a7a8.mp3", "La gomma assorbe il colpo e lo fa rimbalzare.": "e-1a07c481a6.mp3", "Lama piccola: colpisce subito, ma poco.": "e-3bff3d1484.mp3", "Lama grande: prende energia piano, poi colpisce forte.": "e-179174d2c8.mp3", "Il martello cade dall'alto e picchia forte.": "e-63780a768b.mp3", "Lo scivolo manda in alto i colpi di fronte.": "e-3552829367.mp3", "La punta mette tutta la forza in un punto.": "e-10439dd806.mp3", "La rotella piccola spinge forte, ma va piano. Come la bici in salita.": "e-d88950b7be.mp3", "La ruota grande va veloce, ma spinge poco. Come la bici in corsa.": "e-3484444dcb.mp3", "Le gomme lisce tengono bene sul duro. Come le auto da corsa.": "e-63f969a7d4.mp3", "Sulla sabbia le gomme lisce scivolano. Come le scarpe lisce.": "e-6ff7af086f.mp3", "I dentini entrano nella sabbia e spingono. Come il trattore.": "e-68126f301d.mp3", "Chi è pesante è difficile da spostare. Come un armadio.": "e-23ba528853.mp3", "Col peso in basso cadi meno. Come quando ti accucci.": "e-9a3ff04fd7.mp3", "Col peso in alto cadi più facilmente. Come una torre alta.": "e-abebc77503.mp3", "Con la base larga cadi meno. Come a gambe larghe.": "e-cc6bbbdae1.mp3", "Con la base stretta giri svelto, ma cadi. Come su un piede.": "e-76939144c9.mp3", "La gomma si schiaccia e ferma un po' il colpo. Come un cuscino.": "e-3009d512aa.mp3", "La lama piccola gira subito, ma colpisce poco. Come una trottolina.": "e-5a3900160e.mp3", "La lama grande parte piano, poi picchia fortissimo. Come una giostra.": "e-43c7cb58e8.mp3", "Il martello è pesante: quando cade picchia forte. Come sul tamburo.": "e-594c631100.mp3", "Il muso storto fa volare in su i colpi. Come la rampa.": "e-191fb3d314.mp3", "La punta spinge tutto in un posto piccolo. Come la matita.": "e-566ac24b53.mp3", "Ecco Schiacciasassi: è pesante e spinge.": "e-03b9393748.mp3", "Ecco Batti Batti: picchia col martello.": "e-043e79f05b.mp3", "Ecco Scivolone: prova a rovesciarti.": "e-7809b19b81.mp3", "Ecco Polverone: nell'arena c'è la sabbia.": "e-944c64cfb0.mp3", "Ecco Chiodo Fisso: è lento, ma duro.": "e-e2c0a92791.mp3", "Ecco Sfondatutto: arriva sempre dritto.": "e-671cc9e749.mp3", "Ecco Trottola: è leggera e scappa.": "e-868766bd1f.mp3", "Ecco Lucidone: il pavimento è liscio.": "e-0e31fcb8ac.mp3", "Ecco Re Bullone: colpisce spesso.": "e-726c77c106.mp3"}/*FINE*/;
+const VOCEG = /*VOCEG*/{"Hai sbagliato.": "e-2cc11e0f67.mp3", "Bravo! Hai fatto bene.": "e-6028b185c9.mp3", "Benvenuto! La battaglia dei robot!": "e-57b7ffff00.mp3", "Tre, due, uno... via!": "e-5d9093b3b1.mp3", "Ora monta il tuo robot!": "e-6f3d72b72e.mp3", "Ogni pezzo cambia come combatte il robot.": "e-623fffdda6.mp3", "Guarda il tuo robot nell'arena!": "e-d79e31a4ef.mp3", "Guarda: clic sul pavimento, e il robot va lì.": "e-60ce19b550.mp3", "Se sei vicino, premi spazio per colpire il nemico.": "e-7556cdac43.mp3", "Tocca a te! Clicca il pavimento, poi premi spazio.": "e-dfd9d71911.mp3", "Aggiungi un altro pezzo!": "e-f6d1b0562e.mp3", "Adesso il nemico si muove. Colpiscilo!": "e-baf0110aa4.mp3", "Nelle gare vere, i costruttori montano pezzi ai robot.": "e-31d3a4e97d.mp3", "La rotella piccola gira piano, ma spinge forte.": "e-c2bb2aacd0.mp3", "Chi pesa di più si sposta di meno.": "e-adc9308826.mp3", "I dentini fanno presa: così non scivoli.": "e-088758d71b.mp3", "Prima, il robot senza il pezzo.": "e-17f8ee9e52.mp3", "Adesso, lo stesso robot col pezzo.": "e-349c28b7ad.mp3", "Hai perso. Cambia un pezzo. Poi colpisci con spazio.": "e-106bff1e4f.mp3", "Monta il tuo robot come vuoi.": "e-abcbd29f03.mp3", "Premi il tasto verde per combattere.": "e-54a904928c.mp3", "Premi la freccia per andare avanti.": "e-c3f98ce5cf.mp3", "Ultima sfida: tre nemici di fila!": "e-ac0e65199a.mp3", "Hai vinto il torneo! Chiama l'insegnante!": "e-442762d2f4.mp3", "Il garage è tutto tuo!": "e-14bb0dace5.mp3", "Prova tutti i pezzi che vuoi!": "e-6ba2b1e292.mp3", "Hai perso. Cambia un pezzo e riprova.": "e-43db67e165.mp3", "Lo hai rovesciato!": "e-aebc47535c.mp3", "Gli hai rotto il robot!": "e-b9dbfd0fef.mp3", "Tempo finito: avevi più vita tu.": "e-a60d69344d.mp3", "Sei finito a testa in giù!": "e-b1eed8449f.mp3", "Ti ha rotto il robot.": "e-0d4b0243b8.mp3", "Tempo finito: aveva più vita lui.": "e-769d673f1c.mp3", "Ruota piccola: va piano, ma spinge più forte.": "e-80b2ad6592.mp3", "Ruota grande: va veloce, ma spinge meno.": "e-3cd76a29b2.mp3", "Gomme lisce: sul duro tengono, sulla sabbia scivolano.": "e-4846250651.mp3", "Coi dentini, sulla sabbia non scivoli.": "e-33bade31f6.mp3", "Più pesi, meno ti spostano. Ma vai piano.": "e-29704cd7ef.mp3", "Peso in basso: è difficile rovesciarti.": "e-03686035a6.mp3", "Col martello in alto picchi di più, ma ti rovesci.": "e-2ee53579d4.mp3", "Base larga: non ti rovesci, ma giri piano.": "e-c608df81f6.mp3", "Base stretta: giri svelto, ma ti rovesci.": "e-8531f8a7a8.mp3", "La gomma assorbe il colpo e lo fa rimbalzare.": "e-1a07c481a6.mp3", "Lama piccola: colpisce subito, ma poco.": "e-3bff3d1484.mp3", "Lama grande: prende energia piano, poi colpisce forte.": "e-179174d2c8.mp3", "Il martello cade dall'alto e picchia forte.": "e-63780a768b.mp3", "Lo scivolo manda in alto i colpi di fronte.": "e-3552829367.mp3", "La punta mette tutta la forza in un punto.": "e-10439dd806.mp3", "La rotella piccola spinge forte, ma va piano. Come la bici in salita.": "e-d88950b7be.mp3", "La ruota grande va veloce, ma spinge poco. Come la bici in corsa.": "e-3484444dcb.mp3", "Le gomme lisce tengono bene sul duro. Come le auto da corsa.": "e-63f969a7d4.mp3", "Sulla sabbia le gomme lisce scivolano. Come le scarpe lisce.": "e-6ff7af086f.mp3", "I dentini entrano nella sabbia e spingono. Come il trattore.": "e-68126f301d.mp3", "Chi è pesante è difficile da spostare. Come un armadio.": "e-23ba528853.mp3", "Col peso in basso cadi meno. Come quando ti accucci.": "e-9a3ff04fd7.mp3", "Col peso in alto cadi più facilmente. Come una torre alta.": "e-abebc77503.mp3", "Con la base larga cadi meno. Come a gambe larghe.": "e-cc6bbbdae1.mp3", "Con la base stretta giri svelto, ma cadi. Come su un piede.": "e-76939144c9.mp3", "La gomma si schiaccia e ferma un po' il colpo. Come un cuscino.": "e-3009d512aa.mp3", "La lama piccola gira subito, ma colpisce poco. Come una trottolina.": "e-5a3900160e.mp3", "La lama grande parte piano, poi picchia fortissimo. Come una giostra.": "e-43c7cb58e8.mp3", "Il martello è pesante: quando cade picchia forte. Come sul tamburo.": "e-594c631100.mp3", "Il muso storto fa volare in su i colpi. Come la rampa.": "e-191fb3d314.mp3", "La punta spinge tutto in un posto piccolo. Come la matita.": "e-566ac24b53.mp3", "Ecco Schiacciasassi: è pesante e spinge.": "e-03b9393748.mp3", "Ecco Batti Batti: picchia col martello.": "e-043e79f05b.mp3", "Ecco Scivolone: prova a rovesciarti.": "e-7809b19b81.mp3", "Ecco Polverone: nell'arena c'è la sabbia.": "e-944c64cfb0.mp3", "Ecco Chiodo Fisso: è lento, ma duro.": "e-e2c0a92791.mp3", "Ecco Sfondatutto: arriva sempre dritto.": "e-671cc9e749.mp3", "Ecco Trottola: è leggera e scappa.": "e-868766bd1f.mp3", "Ecco Lucidone: il pavimento è liscio.": "e-0e31fcb8ac.mp3", "Ecco Re Bullone: colpisce spesso.": "e-726c77c106.mp3", "Pesa più di te: ti spinge via.": "e-31a4d45fd9.mp3", "Monta le piastre: pesi di più.": "e-85ddfc88db.mp3", "Il martello ti picchia dall'alto.": "e-7476718801.mp3", "Monta il paraurti: ferma il colpo.": "e-dc991e95d9.mp3", "Ti alza da sotto e ti rovescia.": "e-a1d64bf557.mp3", "Metti il peso in basso.": "e-2378241876.mp3", "Nella sabbia le tue ruote scivolano.": "e-f657d4d897.mp3", "Metti le gomme coi dentini.": "e-4957fc095c.mp3", "La sua corazza è durissima.": "e-5458ffde59.mp3", "Monta la lama grande.": "e-5e17c0867f.mp3", "Arriva dritto e ti travolge.": "e-613d7a3f12.mp3", "Monta lo scivolo: lo fai volare.": "e-210cf8f770.mp3", "Scappa e non riesci a prenderla.": "e-5e5f427f2f.mp3", "Monta la ruota grande: corri di più.": "e-c4f706ab76.mp3", "I tuoi dentini scivolano sul liscio.": "e-42f16e4488.mp3", "Metti le gomme lisce.": "e-ff28fac346.mp3", "Ti colpisce spesso, senza fermarsi.": "e-5b10e90c1e.mp3", "Monta la lama piccola: è subito pronta.": "e-5c3a94fbaf.mp3", "Il pezzo è giusto! Riprova.": "e-b7aba1d554.mp3"}/*FINE*/;
 // <<TESTI
 const SP_SBAGLIATO = "Hai sbagliato.";
 const SP_BRAVO = "Bravo! Hai fatto bene.";
@@ -143,27 +143,92 @@ const SAPERE = {
  wedge: "Il muso storto fa volare in su i colpi. Come la rampa.",
  lance: "La punta spinge tutto in un posto piccolo. Come la matita."
 };
+/* sconfitte vere (Valerio 23/12/2026): [che cosa si rivede, perche' hai perso, che cosa montare] */
+const PERCHE = {
+ gear: ['spinta', "Pesa più di te: ti spinge via.", "Monta le piastre: pesi di più."],
+ plate: ['alto', "Il martello ti picchia dall'alto.", "Monta il paraurti: ferma il colpo."],
+ weight: ['rovescia', "Ti alza da sotto e ti rovescia.", "Metti il peso in basso."],
+ wheel: ['vuoto', "Nella sabbia le tue ruote scivolano.", "Metti le gomme coi dentini."],
+ saw: ['duro', "La sua corazza è durissima.", "Monta la lama grande."],
+ wedge: ['spinta', "Arriva dritto e ti travolge.", "Monta lo scivolo: lo fai volare."],
+ t1: ['scappa', "Scappa e non riesci a prenderla.", "Monta la ruota grande: corri di più."],
+ t2: ['vuoto', "I tuoi dentini scivolano sul liscio.", "Metti le gomme lisce."],
+ t3: ['spesso', "Ti colpisce spesso, senza fermarsi.", "Monta la lama piccola: è subito pronta."]
+};
+const QUASI = "Il pezzo è giusto! Riprova.";
 /* le sfide: un nemico vero e un pavimento; nessun pezzo giusto, decide la battaglia */
 const SFIDE = [
- {id:'gear', testa:'rullo', scala:1.12, nemico:"Ecco Schiacciasassi: è pesante e spinge."},
- {id:'plate', testa:'martello', scala:1, nemico:"Ecco Batti Batti: picchia col martello."},
- {id:'weight', testa:'rampa', scala:0.95, nemico:"Ecco Scivolone: prova a rovesciarti."},
- {id:'wheel', testa:'secchio', scala:0.95, pav:'sabbia', nemico:"Ecco Polverone: nell'arena c'è la sabbia."},
- {id:'saw', testa:'chiodi', scala:1.05, nemico:"Ecco Chiodo Fisso: è lento, ma duro."},
- {id:'wedge', testa:'pugno', scala:1.05, nemico:"Ecco Sfondatutto: arriva sempre dritto."},
- {id:'t1', testa:'cono', scala:0.78, torneo:1, nemico:"Ecco Trottola: è leggera e scappa."},
- {id:'t2', testa:'stella', scala:0.85, pav:'lucido', nemico:"Ecco Lucidone: il pavimento è liscio."},
- {id:'t3', testa:'corona', scala:0.95, nemico:"Ecco Re Bullone: colpisce spesso."}
+ {id:'gear', nemico:"Ecco Schiacciasassi: è pesante e spinge."},
+ {id:'plate', nemico:"Ecco Batti Batti: picchia col martello."},
+ {id:'weight', nemico:"Ecco Scivolone: prova a rovesciarti."},
+ {id:'wheel', pav:'sabbia', nemico:"Ecco Polverone: nell'arena c'è la sabbia."},
+ {id:'saw', nemico:"Ecco Chiodo Fisso: è lento, ma duro."},
+ {id:'wedge', nemico:"Ecco Sfondatutto: arriva sempre dritto."},
+ {id:'t1', torneo:1, nemico:"Ecco Trottola: è leggera e scappa."},
+ {id:'t2', pav:'lucido', nemico:"Ecco Lucidone: il pavimento è liscio."},
+ {id:'t3', nemico:"Ecco Re Bullone: colpisce spesso."}
 ];
 // TESTI>>
 // <<MOTORE (fisica del combattimento; si prova senza grafica con prova-motore.js)
 const ARENA = {x:11.2, z:6.6}, G = 9.8;
 const GRANDE = 1.75; /* la scena dell'arena (ring, pareti, spalti) e' disegnata in misure base e ingrandita di tanto */
 const tra = (v,a,b) => v<a?a : v>b?b : v;
+const MURO = {x:12.5, z:8}; /* i vetri disegnati: nessun pezzo li passa */
 const giroAng = a => Math.atan2(Math.sin(a), Math.cos(a));
 
+/* ---------- ingombro vero di ogni robot, visto dall'alto: un poligono per ogni pezzo che sporge (misure del disegno in 3D) ---------- */
+const rett = (x1,x2,z1,z2) => [[x1,z1],[x2,z1],[x2,z2],[x1,z2]];
+const DAVANTI = {rullo:[1.75,0.85], secchio:[1.5,0.95], chiodi:[1.63,0.95], stella:[1.7,0.8], rampa:[2.12,0.8], pugno:[2.2,0.48]};
+function forma(pz, k=1){
+  const zr = pz.largo==='wide' ? 1.22 : pz.largo==='narrow' ? 0.8 : 0.93, f = pz.wheel==='smooth' ? 1.17 : 1.27;
+  const P = [rett(-f,f,-zr-0.23,zr+0.23)];
+  if(pz.paraurti) P.push(rett(-1.47,1.47,-0.88,0.88));
+  if(pz.lancia) P.push(rett(1.1,3.05,-0.22,0.22));
+  if(pz.saw) P.push(rett(1.1, pz.saw==='bigsaw'?2.85:2.37, -0.16,0.38));
+  if(pz.wedge==='wedge') P.push(rett(1.1,2.12,-0.8,0.8));
+  const d = DAVANTI[pz.testa]; if(d) P.push(rett(1.1,d[0],-d[1],d[1]));
+  if(pz.testa==='cono') P.push([...Array(8)].map((_,i)=>[1.57*Math.cos(i*Math.PI/4), 1.57*Math.sin(i*Math.PI/4)])); /* la lama tutt'intorno */
+  return P.map(q => q.map(([x,z]) => [x*k, z*k]));
+}
+const muso = r => Math.max(...r.forma.flatMap(q => q.map(v => v[0])));
+const nelMondo = r => { const c = Math.cos(r.a), s = Math.sin(r.a);
+  const P = r.forma.map(q => q.map(([x,z]) => [r.x+x*c-z*s, r.z+x*s+z*c]));
+  if(r.pugno && r.attacco>0) P.push(rett(1.1,2.75,-0.48,0.48).map(([x,z]) => [r.x+(x*c-z*s)*r.pugno, r.z+(x*s+z*c)*r.pugno])); /* il pugno si allunga */
+  return r.th>0.05 ? [disteso(r, P.flat())] : P; };
+/* robot rovesciato: il disegno si corica sul fianco (perno a r.mezza lungo n, alto 1.75), l'ingombro lo segue */
+function disteso(r, V){ const u = V.map(([x,z]) => (x-r.x)*r.nx+(z-r.z)*r.nz), w = V.map(([x,z]) => -(x-r.x)*r.nz+(z-r.z)*r.nx), c = Math.cos(r.th), s = Math.sin(r.th);
+  const u1 = r.mezza+(Math.min(...u)-r.mezza)*c, u2 = r.mezza+(Math.max(...u)-r.mezza)*c+1.75*s;
+  return [[u1,Math.min(...w)],[u2,Math.min(...w)],[u2,Math.max(...w)],[u1,Math.max(...w)]].map(([a,b]) => [r.x+a*r.nx-b*r.nz, r.z+a*r.nz+b*r.nx]); }
+/* di quanto il robot (un pezzo qualsiasi) esce dall'arena lungo x e z */
+function fuori(r){
+  const o = {x: r.x-tra(r.x,-ARENA.x,ARENA.x), z: r.z-tra(r.z,-ARENA.z,ARENA.z)}, R = giroLargo(r)+(r.pugno||0)*1.5+(r.th>0.05?2:0);
+  if(Math.abs(r.x)+R<=MURO.x && Math.abs(r.z)+R<=MURO.z) return o;
+  const V = nelMondo(r).flat();
+  for(const [q,i] of [['x',0],['z',1]]){ const su = Math.max(...V.map(v=>v[i]))-MURO[q], giu = -MURO[q]-Math.min(...V.map(v=>v[i]));
+    if(su>0 && su>o[q]) o[q] = su; else if(giu>0 && -giu<o[q]) o[q] = -giu; }
+  return o;
+}
+/* distanza tra due robot (assi separatori): negativa = si compenetrano di tanto, lungo (nx,nz) da A verso B */
+const giroLargo = r => r.giroF===r.forma ? r.giroR : (r.giroF = r.forma, r.giroR = Math.max(...r.forma.flatMap(q => q.map(v => Math.hypot(v[0],v[1])))));
+function distacco(A, B){
+  const lontani = Math.hypot(B.x-A.x, B.z-A.z) - giroLargo(A) - giroLargo(B) - (A.pugno||0)*1.5 - (B.pugno||0)*1.5;
+  if(lontani>0.5) return {d:lontani, nx:1, nz:0};
+  let meglio = {d:1e9, nx:1, nz:0}, dentro = null;
+  for(const a of nelMondo(A)) for(const b of nelMondo(B)){
+    let sep = -1e9, nx = 1, nz = 0;
+    for(const [q,segno] of [[a,1],[b,-1]]) for(let i=0;i<q.length;i++){
+      const u = q[i], v = q[(i+1)%q.length], l = Math.hypot(v[0]-u[0], v[1]-u[1]), ex = (v[1]-u[1])/l, ez = -(v[0]-u[0])/l;
+      const altro = q===a ? b : a;
+      const g = Math.min(...altro.map(p => (p[0]-u[0])*ex + (p[1]-u[1])*ez));
+      if(g>sep){ sep = g; nx = ex*segno; nz = ez*segno; }
+    }
+    if(sep<meglio.d) meglio = {d:sep, nx, nz};
+  }
+  return meglio;
+}
+
 /* un robot: unita' di massa 1 = un robot senza piastre */
-function corpo(o){ return Object.assign({x:0,z:0,vx:0,vz:0,a:0, m:1, r:1.05, motore:12, vmax:4, presa:0.9, attrito:0.35, girata:4.5,
+function corpo(o){ return Object.assign({x:0,z:0,vx:0,vz:0,a:0, m:1, forma:forma({}), rinculo:0, motore:12, vmax:4, presa:0.9, attrito:0.35, girata:4.5,
   comH:0.75, mezza:0.8, th:0, thv:0, nx:1, nz:0, y:0, vy:0, giu:false, giuT:0, hp:12, hpMax:12, corazza:8, scudo:0, piastre:false,
   arma:'urto', spin:1, spinT:0.6, stordito:0, attacco:0, ricarica:0, preso:false, scatto:4.5, forza:1, stato:'giro', t:0, verso:1, botta:0, disturbo:0.4, ko:''}, o); }
 
@@ -172,7 +237,7 @@ const trazione = r => Math.min(r.motore, r.presa*r.m*G);
 
 /* muove un robot verso la meta per dt secondi */
 function muovi(r, meta, dt, ev){
-  r.ricarica = Math.max(0, r.ricarica-dt); r.stordito = Math.max(0, r.stordito-dt); r.attacco = Math.max(0, r.attacco-dt); r.botta = Math.max(0, r.botta-dt);
+  r.ricarica = Math.max(0, r.ricarica-dt); r.stordito = Math.max(0, r.stordito-dt); r.attacco = Math.max(0, r.attacco-dt); r.botta = Math.max(0, r.botta-dt); r.rinculo = Math.max(0, r.rinculo-dt);
   if(r.spin<1) r.spin = Math.min(1, r.spin + dt/r.spinT);
   if(r.y>0 || r.vy>0){ r.vy -= G*2*dt; r.y += r.vy*dt; if(r.y<=0){ if(r.vy<-3) ev.push({k:'atterra',chi:r}); r.y=0; r.vy=0; } }
   if(r.th>0 || r.thv!==0){
@@ -186,7 +251,7 @@ function muovi(r, meta, dt, ev){
     const fx = Math.cos(r.a), fz = Math.sin(r.a);
     let vf = r.vx*fx + r.vz*fz, vl = -r.vx*fz + r.vz*fx;
     const tieni = (r.giu ? 1 : r.presa*G*1.1)*dt; vl -= tra(vl, -tieni, tieni);
-    if(meta && !r.giu && r.stordito<=0 && r.attacco<=0 && r.th<0.3){
+    if(meta && !r.giu && r.rinculo<=0 && r.stordito<=0 && r.attacco<=0 && r.th<0.3){
       const dx = meta.x-r.x, dz = meta.z-r.z, d = Math.hypot(dx,dz);
       if(d>0.2){
         const diff = giroAng(Math.atan2(dz,dx)-r.a); r.a += tra(diff*8, -r.girata, r.girata)*dt;
@@ -199,10 +264,11 @@ function muovi(r, meta, dt, ev){
   }
   r.slitta = slitta; r.spinta = spinta;
   r.x += r.vx*dt; r.z += r.vz*dt;
-  for(const [q,v,lim] of [['x','vx',ARENA.x],['z','vz',ARENA.z]]){
-    const s = Math.sign(r[q]) || 1;
-    if(Math.abs(r[q])>lim){ r[q] = s*lim; const u = r[v]*s; if(u>0){ r[v] = -r[v]*0.4;
-      if(u>2.6 && r.m<2.2 && (r.botta>0 || r.attacco>0)){ const male = (u-2.6)*(r.piastre?0.25:0.5); r.hp -= male; if(r.attacco>0){ r.stordito = 1.4; r.attacco = 0; r.hp -= 0.4; } ev.push({k:'muro',chi:r,v:u}); } } }
+  const via = fuori(r);
+  for(const [q,v] of [['x','vx'],['z','vz']]){
+    if(!via[q]) continue;
+    const s = Math.sign(via[q]); r[q] -= via[q]; const u = r[v]*s; if(u>0){ r[v] = -r[v]*0.4;
+      if(u>2.6 && r.m<2.2 && (r.botta>0 || r.attacco>0)){ const male = (u-2.6)*(r.piastre?0.25:0.5); r.hp -= male; if(r.attacco>0){ r.stordito = 1.4; r.attacco = 0; r.hp -= 0.4; } ev.push({k:'muro',chi:r,v:u}); } }
   }
 }
 
@@ -217,7 +283,7 @@ function colpo(A, B, ev){
     const big = A.arma==='lama', k = A.spin;
     J += (big?5:2)*k*k; male = Math.max(0.15, (big?4.4:1.8)*k*k - B.scudo); su = (big?4.5:1.5)*k*k; leva = 0.1; A.spin = 0.1;
   }
-  if(A.arma==='leva'){ J = 3.1; su = 1.5; leva = 1; }
+  if(A.arma==='leva'){ J = 3.1*tra(A.duro||1, 0.55, 1.35); su = 1.5; leva = 1; }
   if(A.arma==='maglio'){ const alto = A.comH>1 ? 1.35 : 1; /* piu' in alto parte il martello, piu' energia ha quando cade */
     J += 3.2*A.forza*alto; male = Math.max(0.15, 2.6*A.forza*alto - B.scudo); leva = 0.12; }
   if(A.arma==='lancia'){ male *= 1.5; leva = 0.1; } /* tutta la spinta in una punta */
@@ -225,7 +291,7 @@ function colpo(A, B, ev){
   /* lo scivolo devia i colpi di fronte, non quelli che arrivano dall'alto (martello) */
   if(B.arma==='scivolo' && A.arma!=='maglio' && davanti>0.25 && !B.giu){
     A.vy = 5; A.vx *= 0.3; A.vz *= 0.3; A.stordito = 1.5; A.attacco = 0; A.hp = Math.max(1, A.hp-0.5); /* rimbalzare non basta a rompersi */
-    B.vx += nx*J*0.12/B.m; B.vz += nz*J*0.12/B.m; B.hp -= male*0.1;
+    B.vx += nx*J*0.12/B.m; B.vz += nz*J*0.12/B.m; B.hp -= male*(A.frontale?0.1:0.6);
     ev.push({k:'scivola',chi:B,da:A}); return;
   }
   if(B.arma==='muro') male *= 0.8;
@@ -240,32 +306,53 @@ function colpo(A, B, ev){
   B.thv += J*(B.comH+0.5)*leva/I; B.nx = nx; B.nz = nz;
   A.vx -= nx*J*0.3/A.m; A.vz -= nz*J*0.3/A.m;
   B.spin = Math.max(0.1, B.spin - A.disturbo); B.attacco = 0;
-  ev.push({k:'colpo',chi:B,da:A,male,J,x:(A.x+B.x)/2,z:(A.z+B.z)/2});
+  ev.push({k:'colpo',chi:B,da:A,male,J,x:B.x-nx*1.2,z:B.z-nz*1.2}); /* scintille sul fianco colpito */
 }
 
-/* due robot non si compenetrano: impulso lungo la normale (conserva la quantita' di moto) */
+/* due robot non si compenetrano, con nessun pezzo: si spingono fuori e l'impulso conserva la quantita' di moto */
+const RIMBALZO = 4.5; /* nell'urto frontale si staccano almeno a questa velocita' */
+function separa(A, B){
+  const ia = 1/A.m, ib = 1/B.m; let primo = null;
+  for(let giri=0; giri<6; giri++){
+    const c = distacco(A, B); if(c.d>-0.001) break; primo = primo || c;
+    const s = -c.d/(ia+ib); A.x -= c.nx*s*ia; A.z -= c.nz*s*ia; B.x += c.nx*s*ib; B.z += c.nz*s*ib;
+    /* contro il vetro chi non puo' indietreggiare resta li' e si sposta l'altro */
+    for(const [P,Q] of [[A,B],[B,A]]){ const o = fuori(P); for(const q of ['x','z']) if(o[q]){ P[q] -= o[q]; Q[q] -= o[q]; } }
+  }
+  return primo;
+}
 function urto(A, B, ev){
-  const dx = B.x-A.x, dz = B.z-A.z, d = Math.hypot(dx,dz)||0.001, min = (A.r+B.r)*0.95;
-  if(d<min && Math.abs(A.y-B.y)<1){
-    const nx = dx/d, nz = dz/d, ia = 1/A.m, ib = 1/B.m, sovra = (min-d)/(ia+ib);
-    A.x -= nx*sovra*ia; A.z -= nz*sovra*ia; B.x += nx*sovra*ib; B.z += nz*sovra*ib;
-    const vr = (B.vx-A.vx)*nx + (B.vz-A.vz)*nz;
+  let tocco = null, arrivo = 0;
+  if(Math.abs(A.y-B.y)<1 && (tocco = separa(A, B))){
+    const {nx,nz} = tocco, ia = 1/A.m, ib = 1/B.m;
+    const vr = (B.vx-A.vx)*nx + (B.vz-A.vz)*nz; arrivo = vr;
     if(vr<0){ const J = -(1+(vr<-2?0.5:0))*vr/(ia+ib); A.vx -= J*ia*nx; A.vz -= J*ia*nz; B.vx += J*ib*nx; B.vz += J*ib*nz;
       if(vr<-2.2) ev.push({k:'botta',v:-vr,x:(A.x+B.x)/2,z:(A.z+B.z)/2}); }
   }
   for(const [P,Q] of [[A,B],[B,A]]){
     if(P.attacco>0 && !P.preso && !P.giu){
       const px = Q.x-P.x, pz = Q.z-P.z, l = Math.hypot(px,pz)||1;
-      if(l < P.r+Q.r+(P.arma==='lancia'?1.3:P.arma==='lama'?0.8:P.arma==='lamina'?0.45:0.3) && (px*Math.cos(P.a)+pz*Math.sin(P.a))/l>(P.arma==='lancia'?0.88:0.45)) colpo(P,Q,ev);
+      if(distacco(P,Q).d < 0.15 && (px*Math.cos(P.a)+pz*Math.sin(P.a))/l>(P.arma==='lancia'?0.88:0.45)) colpo(P,Q,ev);
     }
   }
+  /* muso contro muso: urto visibile. Si staccano quando arrivano veloci o quando restano appiccicati; poi possono spingere */
+  A.fresco = Math.max(0, (A.fresco||0) - 1/60);
+  if(tocco && !A.giu && !B.giu){
+    const dx = B.x-A.x, dz = B.z-A.z, d = Math.hypot(dx,dz)||1, nx = dx/d, nz = dz/d, ia = 1/A.m, ib = 1/B.m;
+    if(Math.cos(A.a)*nx + Math.sin(A.a)*nz > 0.7 && -(Math.cos(B.a)*nx + Math.sin(B.a)*nz) > 0.7){
+      A.attaccati = (A.attaccati||0) + 1/60;
+      const vr = (B.vx-A.vx)*nx + (B.vz-A.vz)*nz;
+      if(((arrivo < -1.5 && !A.fresco) || A.attaccati > 0.9) && vr<RIMBALZO){ const J = (RIMBALZO-vr)/(ia+ib); A.vx -= J*ia*nx; A.vz -= J*ia*nz; B.vx += J*ib*nx; B.vz += J*ib*nz;
+        A.rinculo = B.rinculo = 0.3; A.fresco = 1.2; A.attaccati = 0; if(!ev.some(e=>e.k==='botta'||e.k==='colpo')) ev.push({k:'botta',v:RIMBALZO,x:(A.x+B.x)/2,z:(A.z+B.z)/2}); }
+    }
+  } else if(!tocco) A.attaccati = Math.max(0, (A.attaccati||0) - 0.5/60);
 }
 
 /* COLPISCI: il robot si gira verso il nemico e scatta in avanti */
 function pronto(r){ return r.ricarica<=0 && r.stordito<=0 && !r.giu && (r.arma!=='lama' || r.spin>=0.95); }
 function scatta(r, verso, ev){
   if(!pronto(r)) return false;
-  if(verso && Math.hypot(verso.x-r.x, verso.z-r.z)<4.2){ const m = Math.atan2(verso.z-r.z, verso.x-r.x); if(Math.abs(giroAng(m-r.a))<0.55) r.a = m; }
+  if(verso && Math.hypot(verso.x-r.x, verso.z-r.z)<4.2+Math.max(0, muso(r)-1.2)){ const m = Math.atan2(verso.z-r.z, verso.x-r.x); if(Math.abs(giroAng(m-r.a))<0.55) r.a = m; }
   const v = r.scatto*tra(r.presa*1.2, 0.12, 1);
   r.vx += Math.cos(r.a)*v; r.vz += Math.sin(r.a)*v; r.attacco = 0.4; r.preso = false; r.ricarica = 0.8;
   if(ev) ev.push({k:'scatto',chi:r}); return true;
@@ -275,8 +362,9 @@ function scatta(r, verso, ev){
 function pensa(e, p, dt, ev){
   if(e.giu || e.stordito>0){ if(e.stato!=='riposo'){ e.stato = 'riposo'; e.t = 0.6; } return null; }
   const d = Math.hypot(p.x-e.x, p.z-e.z); e.t += dt;
+  const lungo = Math.max(0, muso(e)+muso(p)-2.5); /* coi pezzi che sporgono si sta piu' lontani */
   /* chi e' piu' veloce schiva lo scatto di chi e' lento */
-  if(e.scappa && p.attacco>0.35 && !p.preso && d<4 && e.vmax>p.vmax+0.5){ const nx = (e.x-p.x)/(d||1), nz = (e.z-p.z)/(d||1); e.verso = -e.verso;
+  if(e.scappa && p.attacco>0.35 && !p.preso && d<4+lungo && e.vmax>p.vmax+0.5){ const nx = (e.x-p.x)/(d||1), nz = (e.z-p.z)/(d||1); e.verso = -e.verso;
     e.vx = -nz*e.verso*6+nx*2; e.vz = nx*e.verso*6+nz*2; p.preso = true; ev.push({k:'schiva',chi:e}); return null; }
   if(e.stato==='riposo'){ if(e.t>=e.riposo){ e.stato = 'giro'; e.t = 0; e.verso = -e.verso; } return null; }
   if(e.stato==='avviso'){
@@ -285,24 +373,25 @@ function pensa(e, p, dt, ev){
     return null;
   }
   if(e.stato==='carica'){ if(e.attacco<=0){ e.stato = 'riposo'; e.t = 0; } return null; }
-  if(e.t>e.attesa && d<e.gittata){ e.stato = 'avviso'; e.t = 0; ev.push({k:'avviso',chi:e}); return null; }
-  if(e.scappa && d<4.2){
+  if(e.t>e.attesa && d<e.gittata+lungo){ e.stato = 'avviso'; e.t = 0; ev.push({k:'avviso',chi:e}); return null; }
+  if(e.scappa && d<4.2+lungo){
     let meglio = null, voto = -1;
     for(const [x,z] of [[-9.7,-5.3],[9.7,-5.3],[-9.7,5.3],[9.7,5.3],[0,-5.3],[0,5.3]]){
       const q = Math.hypot(x-p.x,z-p.z) - Math.hypot(x-e.x,z-e.z)*0.45; if(q>voto){ voto = q; meglio = {x,z}; } }
     return meglio;
   }
   const ang = Math.atan2(e.z-p.z, e.x-p.x) + e.verso*0.6;
-  return {x: tra(p.x+Math.cos(ang)*e.orbita, -ARENA.x, ARENA.x), z: tra(p.z+Math.sin(ang)*e.orbita, -ARENA.z, ARENA.z)};
+  return {x: tra(p.x+Math.cos(ang)*(e.orbita+lungo), -ARENA.x, ARENA.x), z: tra(p.z+Math.sin(ang)*(e.orbita+lungo), -ARENA.z, ARENA.z)};
 }
 
 /* un passo dello scontro. Ritorna gli eventi e l'esito ('' | 'vinto' | 'perso') */
 function passo(S, dt){
   const ev = [], p = S.p, e = S.e;
   const meta = pensa(e, p, dt, ev);
-  muovi(p, S.meta, dt, ev); muovi(e, meta, dt, ev); urto(p, e, ev);
+  muovi(p, S.meta, dt, ev); muovi(e, meta, dt, ev);
   if(S.meta && Math.hypot(S.meta.x-p.x, S.meta.z-p.z)<0.3) S.meta = null;
   if(!S.meta && !p.giu && p.stordito<=0 && p.attacco<=0) p.a += tra(giroAng(Math.atan2(e.z-p.z,e.x-p.x)-p.a)*6, -4, 4)*dt;
+  urto(p, e, ev);
   S.t += dt; if(S.t>35) p.foga = e.foga = 1+(S.t-35)/8;
   for(const r of [p,e]){
     const stadio = r.hp<=0?3 : r.hp<r.hpMax*0.34?2 : r.hp<r.hpMax*0.67?1 : 0;
@@ -329,22 +418,34 @@ const PEZZI = {
   wedge:{arma:'scivolo'}, lance:{arma:'lancia'}, hammer:{arma:'maglio'}
 };
 const NEMICI = {
-  gear:  {m:2.6, motore:8, vmax:1.9, hp:21.6, corazza:7, attrito:0.6, avviso:0.8, attesa:2.0, riposo:1.1, orbita:2.4, gittata:4.2, scatto:4, forza:3.02, comH:0.4, mezza:0.95},
-  plate: {arma:'maglio', m:1.3, motore:16, vmax:2.6, hp:12.9, avviso:0.75, attesa:1.5, riposo:1.0, orbita:2.7, gittata:4.5, scatto:5.5, forza:1.83, comH:0.45, mezza:0.95},
-  weight:{arma:'leva', m:1.1, motore:14, vmax:2.6, hp:10.2, avviso:0.75, attesa:1.6, riposo:1.1, orbita:2.7, gittata:4.5, scatto:5.5, forza:3.22, comH:0.4, mezza:0.95},
-  wheel: {m:1.1, motore:13, vmax:2.4, hp:17.3, avviso:0.75, attesa:1.5, riposo:1.0, orbita:2.8, gittata:4.5, scatto:5, forza:3.22, comH:0.4, mezza:0.95},
-  saw:   {m:1.8, motore:14, vmax:1.3, hp:14.4, scudo:1.5, avviso:0.9, attesa:2.6, riposo:1.3, orbita:2.4, gittata:3.6, scatto:4, forza:2, comH:0.4, mezza:0.95},
-  wedge: {m:1.6, motore:18, vmax:2.4, hp:9.5, frontale:true, avviso:0.8, attesa:1.0, riposo:0.9, orbita:3.2, gittata:5.5, scatto:7, forza:3.2, comH:0.4, mezza:0.95},
-  t1:    {m:0.8, motore:12, vmax:3.8, hp:17.3, scappa:true, avviso:0.6, attesa:3.2, riposo:0.7, orbita:3.5, gittata:2.8, scatto:4.5, forza:1.54, comH:0.4, mezza:0.9},
-  t2:    {m:0.9, motore:14, vmax:4.0, hp:11.9, scappa:true, avviso:0.6, attesa:2.4, riposo:0.7, orbita:3.5, gittata:3.4, scatto:5, forza:1.17, comH:0.4, mezza:0.9},
-  t3:    {m:1.0, motore:14, vmax:3.6, hp:11.6, scudo:0.55, disturbo:0.9, avviso:0.45, attesa:0.3, riposo:0.6, orbita:2.4, gittata:4.2, scatto:5.5, forza:1.12, comH:0.4, mezza:0.95}
+  gear:  {testa:'rullo', scala:1.12, m:2.6, motore:8, vmax:1.9, hp:21.6, corazza:7, attrito:0.6, avviso:0.8, attesa:2.0, riposo:1.1, orbita:2.4, gittata:4.2, scatto:4, forza:3.02, comH:0.4, mezza:0.95},
+  plate: {testa:'martello', scala:1, arma:'maglio', m:1.3, motore:16, vmax:2.6, hp:12.9, avviso:0.75, attesa:1.5, riposo:1.0, orbita:2.7, gittata:4.5, scatto:5.5, forza:1.83, comH:0.45, mezza:0.95},
+  weight:{testa:'rampa', scala:0.95, arma:'leva', m:1.1, motore:14, vmax:2.6, hp:10.2, avviso:0.75, attesa:1.6, riposo:1.1, orbita:2.7, gittata:4.5, scatto:5.5, forza:3.22, comH:0.4, mezza:0.95},
+  wheel: {testa:'secchio', scala:0.95, m:1.1, motore:13, vmax:2.4, hp:17.3, avviso:0.75, attesa:1.5, riposo:1.0, orbita:2.8, gittata:4.5, scatto:5, forza:3.22, comH:0.4, mezza:0.95},
+  saw:   {testa:'chiodi', scala:1.05, m:1.8, motore:14, vmax:1.3, hp:14.4, scudo:1.5, avviso:0.9, attesa:2.6, riposo:1.3, orbita:2.4, gittata:3.6, scatto:4, forza:2, comH:0.4, mezza:0.95},
+  wedge: {testa:'pugno', scala:1.05, pugno:1.05, m:1.6, motore:18, vmax:2.4, hp:9.5, frontale:true, avviso:0.8, attesa:1.0, riposo:0.9, orbita:3.2, gittata:5.5, scatto:7, forza:3.2, comH:0.4, mezza:0.95},
+  t1:    {testa:'cono', scala:0.78, m:0.8, motore:12, vmax:3.8, hp:17.3, scappa:true, avviso:0.6, attesa:3.2, riposo:0.7, orbita:3.5, gittata:2.8, scatto:4.5, forza:1.54, comH:0.4, mezza:0.9},
+  t2:    {testa:'stella', scala:0.85, m:0.9, motore:14, vmax:4.0, hp:11.9, scappa:true, avviso:0.6, attesa:2.4, riposo:0.7, orbita:3.5, gittata:3.4, scatto:5, forza:1.17, comH:0.4, mezza:0.9},
+  t3:    {testa:'corona', scala:0.95, m:1.0, motore:14, vmax:3.6, hp:11.6, scudo:0.55, disturbo:0.9, avviso:0.45, attesa:0.3, riposo:0.6, orbita:2.4, gittata:4.2, scatto:5.5, forza:1.12, comH:0.4, mezza:0.95}
 };
-/* nessuno decide prima chi vince: lo scontro esce solo dalle caratteristiche dei due robot (Valerio 22/12/2026) */
+/* sconfitte vere (Valerio 23/12/2026): ogni nemico ha il suo pezzo giusto e i suoi pezzi sbagliati. Col giusto si vince circa 8 volte su 10
+   anche giocando maluccio, con uno sbagliato si perde circa 8 su 10, senza nessuno dei due il bambino ha un piccolo vantaggio */
+const CHIAVE = {
+  gear:{si:'plate', no:['big','narrow']}, plate:{si:'bumper', no:['wedge','high']}, weight:{si:'low', no:['high','narrow']},
+  wheel:{si:'knob', no:['smooth']}, saw:{si:'bigsaw', no:['smallsaw']}, wedge:{si:'wedge', no:['lance']},
+  t1:{si:'big', no:['small','plate']}, t2:{si:'smooth', no:['knob']}, t3:{si:'smallsaw', no:['bigsaw']}
+};
+/* 0 = sbagliato, 1 = ne' giusto ne' sbagliato, 2 = giusto */
+function vantaggio(sfida, mio){ const c = CHIAVE[sfida], v = Object.values(Object.assign({}, mio, {wheel:(mio||{}).wheel||'smooth'}));
+  return v.includes(c.si) ? 2 : c.no.some(k=>v.includes(k)) ? 0 : 1; }
+/* quanto e' duro il nemico per quell'arma e quel vantaggio: numeri misurati da taratura.js, non scritti a mano */
+const DURO = /*DURO*/{"gear":{"niente":[0.328,0.415,0.655],"smallsaw":[0.932,0.712,1.103],"bigsaw":[0.883,0.699,0.99],"hammer":[0.837,0.807,1.297],"wedge":[0.543,0.687,0.77],"lance":[0.563,0.524,0.756]},"plate":{"niente":[0.765,0.616,0.65],"smallsaw":[1.076,0.807,0.793],"bigsaw":[1.136,1.057,1.289],"hammer":[1.221,0.949,1.002],"wedge":[0.765,1,0.628],"lance":[0.984,0.765,0.738]},"weight":{"niente":[1.057,0.883,0.852],"smallsaw":[1.336,1.116,1.096],"bigsaw":[1.243,1.312,1.177],"hammer":[1.312,1.157,1.156],"wedge":[1.462,1.221,1.156],"lance":[1.385,0.916,1.019]},"wheel":{"niente":[0.534,1,0.779],"smallsaw":[1.076,1,0.949],"bigsaw":[1.336,1,1.057],"hammer":[1.243,1,1.076],"wedge":[0.595,1,0.966],"lance":[0.699,1,0.916]},"saw":{"niente":[1,0.916,1],"smallsaw":[0.916,1,1],"bigsaw":[1,1,1.057],"hammer":[1,1.157,1],"wedge":[1,1.199,1],"lance":[1,1.243,1]},"wedge":{"niente":[1,0.432,1],"smallsaw":[1,0.677,1],"bigsaw":[1,0.728,1],"hammer":[1,0.782,1],"wedge":[1,0.902,2.057],"lance":[0.779,0.902,1]},"t1":{"niente":[0.984,1.571,1.435],"smallsaw":[1.266,2.171,2.057],"bigsaw":[1.312,2.333,2.171],"hammer":[1.571,2.895,2.507],"wedge":[1.914,2.057,1.75],"lance":[1.435,2.02,1.781]},"t2":{"niente":[0.899,1,0.434],"smallsaw":[1.221,1,0.476],"bigsaw":[1.515,1,0.076],"hammer":[1.515,1,0.559],"wedge":[1.75,1,1.233],"lance":[1.199,1,0.412]},"t3":{"niente":[1,1.076,1],"smallsaw":[1,1,0.932],"bigsaw":[0.334,1,1],"hammer":[1,1.488,1],"wedge":[1,1.658,1],"lance":[1,1.136,1]}}/*FINE-DURO*/;
 function scontro(sfida, mio){
   const pav = PAV[sfida]||'ferro', p = mioCorpo(mio||{}, pav);
   const e = corpo(Object.assign({x:6.4,z:0,a:Math.PI, riposo:1, attesa:2, avviso:0.7, orbita:2.7, gittata:4.2}, NEMICI[sfida]));
-  e.hpMax = e.hp;
-  return {p, e, meta:null, t:0, limite:80, tempo:false, esito:''};
+  const vant = vantaggio(sfida, mio||{}), d = ((DURO[sfida]||{})[(mio||{}).arma||'niente']||[1,1,1])[vant];
+  e.hp *= d; e.forza *= d; e.duro = d; e.hpMax = e.hp; e.forma = forma({testa:e.testa}, e.scala);
+  return {p, e, vant, meta:null, t:0, limite:80, tempo:false, esito:''};
 }
 const PAV = {wheel:'sabbia', t2:'lucido'};
 /* quanto tengono le gomme su ogni pavimento: lisce sul duro e pulito, dentini sulla sabbia */
@@ -361,15 +462,18 @@ function mioCorpo(mio, pav){
   if(mio.largo==='narrow') Object.assign(o, {mezza:0.6, girata:o.girata*1.3, vmax:o.vmax*1.08});
   o.vmax *= Math.min(1, 0.4+o.presa*0.8); /* se le ruote slittano si va piano */
   if(mio.paraurti) Object.assign(o, {paraurti:true, vmax:o.vmax*0.88, m:(o.m||1)*1.05});
+  const pz = {wheel:mio.wheel||'smooth', largo:mio.largo, paraurti:mio.paraurti};
+  if(mio.arma==='lance') pz.lancia = 1; else if(mio.arma==='wedge') pz.wedge = 'wedge'; else if(mio.arma==='smallsaw'||mio.arma==='bigsaw') pz.saw = mio.arma;
+  o.forma = forma(pz);
   return corpo(o);
 }
 /* primo garage: manichino che non si muove, per imparare i comandi */
 function manichinoScontro(mio){ const S = scontro('t1', mio); Object.assign(S.p, {x:-3, z:0.6});
-  Object.assign(S.e, {x:2.6, z:0.6, m:1, hp:4, hpMax:4, motore:0, attesa:1e9, scappa:false, vmax:0}); S.limite = 1e9; return S; }
+  Object.assign(S.e, {x:2.6, z:0.6, m:1, hp:4, hpMax:4, motore:0, attesa:1e9, scappa:false, vmax:0, forma:forma({},0.85)}); S.limite = 1e9; return S; }
 /* secondo garage: un nemico vero ma gentile; il bambino non puo' perdere */
 const GENTILE = {m:1.2, motore:10, vmax:1.8, hp:9, forza:0.3, avviso:0.9, attesa:2.5, riposo:1.4, orbita:2.4, gittata:4, scatto:4, comH:0.4, mezza:0.95};
 function primaLotta(mio){ const S = scontro('t1', mio); S.p.invitto = true;
-  S.e = corpo(Object.assign({x:6.4, z:0, a:Math.PI}, GENTILE)); S.e.hpMax = S.e.hp; S.limite = 1e9; return S; }
+  S.e = corpo(Object.assign({x:6.4, z:0, a:Math.PI, forma:forma({},0.85)}, GENTILE)); S.e.hpMax = S.e.hp; S.limite = 1e9; return S; }
 // MOTORE>>
 /* ---------- scena ---------- */
 const R = new THREE.WebGLRenderer({antialias:true});
@@ -750,11 +854,11 @@ const pezziDi = k => !k ? {} : TIPO[k]==='gear' ? {gear:k} : TIPO[k]==='plate' |
 /* il robot del garage: tutti i pezzi scelti insieme */
 const disegno = m => Object.assign({wheel:'smooth'}, ...Object.values(m).map(pezziDi));
 function mettiMio(k){ via(io); io = robot(BLU, pezziDi(k)); scene.add(io); }
-function mettiNemico(s){ via(nem); nem = robot(ROSSO, {testa:s.testa}, true); nem.scale.setScalar(s.scala); scene.add(nem); }
+function mettiNemico(s){ via(nem); const n = NEMICI[s.id]; nem = robot(ROSSO, {testa:n.testa}, true); nem.scale.setScalar(n.scala); scene.add(nem); }
 function puliscoStrisce(){ for(const d of detriti) scene.remove(d.o); detriti.length = 0; }
 /* scontro fermo: i due robot ai loro posti */
 function prepara(k){ const s = SFIDE[liv]; puliscoStrisce(); pavMat.map = TEX[s.pav||'ferro']; mettiMio(k); mettiNemico(s); S = scontro(s.id, k); posa(io, S.p, 0, 0); posa(nem, S.e, 0, 0); }
-function puliscoUI(){ if($('segno')) $('segno').style.display='none'; $('scelte').innerHTML=''; $('officina').innerHTML=''; for(const i of ['officina','titolo','conto','colpo','via','avanti','vm','vn','legge','carico','pericolo','coppa','tre','sapere','tastiera']) $(i).style.display='none'; $('via').className='b'; scenetta = null; calando = null; viaPiedi(); indica(null); manoVia(); bersaglio.visible=false; mira.visible=false; $('colpo').classList.remove('luce','carica'); }
+function puliscoUI(){ forza.visible=false; $('officina').style.translate = ''; if($('segno')) $('segno').style.display='none'; $('scelte').innerHTML=''; $('officina').innerHTML=''; for(const i of ['officina','titolo','conto','colpo','via','avanti','vm','vn','legge','carico','pericolo','coppa','tre','sapere','tastiera']) $(i).style.display='none'; $('via').className='b'; scenetta = null; calando = null; viaPiedi(); indica(null); manoVia(); bersaglio.visible=false; mira.visible=false; $('colpo').classList.remove('luce','carica'); }
 const vivo = g => g === giro;
 function barre(){ if(!S) return; $('vm').firstChild.style.width = Math.max(0,S.p.hp/S.p.hpMax*100)+'%'; $('vn').firstChild.style.width = Math.max(0,S.e.hp/S.e.hpMax*100)+'%'; }
 
@@ -835,10 +939,61 @@ async function fineScontro(){
     if(liv+1>=SFIDE.length){ fine(g); return; }
     fase='avanti'; $('avanti').style.display='block'; $('avanti').classList.add('luce'); dici(F.avanti);
   } else {
-    await dici(F['p_'+come], 'male'); if(!vivo(g)) return;
-    if(!await sapere(g)) return;
-    const colpito = S.p.dati; garageSfida(); dici(colpito ? F.perso : SP_TUT[16]); /* chi non ha mai colpito: gli si ridice come si fa */
+    await sconfitta(g); /* Valerio 23/12/2026: si rivede il colpo con la forza, poi che cosa montare */
   }
+}
+/* la freccia grossa sulla forza che ha battuto il bambino */
+const forza = new THREE.Group(); { const m = glow(0xfd42d2, 1.1); cyl(0.22,1.7,m, 0,-1.25,0, forza); mesh(new THREE.ConeGeometry(0.6,1.0,18), m, 0,0.0,0, forza); forza.visible = false; scene.add(forza); }
+let seNeVa = false; /* col pezzo giusto niente freccia: non c'è una forza da spiegare */
+const punta = (x,y,z, vx,vy) => { forza.position.set(x,y,z); forza.rotation.set(0,0,Math.atan2(-vx,vy)); forza.visible = !seNeVa; }; /* la punta sta in (x,y,z) e guarda verso (vx,vy) */
+/* si rivede il colpo, al rallentatore e da vicino, senza far entrare un robot nell'altro */
+function rivediColpo(){
+  const s = SFIDE[liv], tipo = PERCHE[s.id][0]; puliscoUI(); puliscoStrisce(); zitta(); fase = 'rivedi'; pavMat.map = TEX[s.pav||'ferro']; vista('mischia', true);
+  via(io); io = robot(BLU, disegno(mio)); scene.add(io); mettiNemico(s); const X = scontro(s.id, mio), a = X.p, b = X.e;
+  Object.assign(a, {x:0, z:0, a:0}); Object.assign(b, {x:0, z:0, a:Math.PI, y:0});
+  const vicino = (() => { let d = 1; for(; d<9; d+=0.02){ b.x = d; if(distacco(a,b).d>=0) break; } return d; })();
+  let t = 0;
+  scenetta = dt => {
+    t += dt; const giro = (t%2.2)/2.2, avanti = Math.min(1, giro/0.35), dopo = Math.max(0, Math.min(1, (giro-0.35)/0.3)); /* avvicinamento, poi colpo, e si ripete */
+    let xa = -vicino/2, xb = vicino/2 + (1-avanti)*2; a.th = 0; a.slitta = false; b.attacco = 0; b.stato = 'giro'; a.botta = 0;
+    if(tipo==='spinta'){ xa -= dopo*2.2; xb -= dopo*2.2; }
+    if(tipo==='alto'){ b.stato = giro<0.35 ? 'avviso' : 'giro'; b.attacco = giro>=0.35 && giro<0.65 ? 0.3 : 0; a.botta = dopo>0 && dopo<1 ? 0.8 : 0; }
+    if(tipo==='rovescia'){ a.th = dopo*1.1; a.nx = -1; a.nz = 0; a.mezza ||= 0.8; xb += dopo*0.2; }
+    if(tipo==='vuoto'){ a.slitta = true; a.spinta = 1; xa -= dopo*1.4; xb -= dopo*1.4; }
+    if(tipo==='duro'){ xb = vicino/2; xa = -vicino/2 - (giro<0.35 ? (1-avanti)*2 : dopo*1.6); }
+    if(tipo==='scappa'){ xa = -vicino/2 - 1 + giro*1.5; xb = vicino/2 + giro*5; }
+    if(tipo==='spesso'){ const q = (t%0.6)/0.6; xb = vicino/2 + Math.abs(q-0.5); a.botta = q>0.4 && q<0.7 ? 0.8 : 0; xa = -vicino/2; }
+    a.x = xa; b.x = xb; a.a = 0; b.a = Math.PI;
+    posa(io, a, t, dt); posa(nem, b, t, dt);
+    if(tipo==='spinta' || tipo==='spesso') punta(xa-0.2, 2.7, 0.3, -1, 0);
+    else if(tipo==='alto') punta(xa, 2.3, 0.3, 0, -1);
+    else if(tipo==='rovescia') punta(xa+0.4, 3.4, 0.3, -0.5, 1);
+    else if(tipo==='vuoto') punta(xa-2.6, 0.6, 1.4, -1, 0);
+    else if(tipo==='duro') punta(xa-0.6, 2.7, 0.3, -1, 0.35);
+    else punta(xb+1.4, 2.6, 0.3, 1, 0);
+  };
+}
+const viaRivedi = () => { if(fase==='rivedi') scenetta = null; forza.visible = false; };
+/* nel garage la mano indica il pezzo da montare */
+function indicaPezzo(k){
+  const b = $('officina').querySelector(`button[data-k="${k}"]`); if(!b) return;
+  $('via').classList.remove('luce'); b.classList.add('luce');
+  /* fila di sotto: la mano dall'alto coprirebbe i pezzi di sopra e sembrerebbe indicarli; l'officina si alza e la mano arriva da sotto */
+  let r = b.getBoundingClientRect(); const sotto = [...$('officina').querySelectorAll('button[data-k]')].some(q=>q.getBoundingClientRect().bottom < r.top);
+  if(sotto){ $('officina').style.translate = '0 -165px'; r = b.getBoundingClientRect(); manoTocca(r.left+r.width/2, r.top+r.height*.85, 68); }
+  else manoTocca(r.left+r.width/2, r.top+r.height*.15); /* appena dentro il bordo: il disegno del bottone resta scoperto */
+}
+async function sconfitta(g){
+  const id = SFIDE[liv].id, giusto = S.vant===2, colpito = S.p.dati;
+  /* col pezzo giusto il «perché» del nemico non sarebbe vero: si dice solo che cosa è successo */
+  const come = S.tempo ? 'tempo' : S.p.ko==='ribaltato' ? 'rovescia' : 'rotto';
+  seNeVa = false; if(!giusto) rivediColpo(); /* col pezzo giusto non si rivede un colpo: resta la scena vera, col robot rotto */
+  await dici(giusto ? F['p_'+come] : PERCHE[id][1], 'male'); if(!vivo(g)) return;
+  await attesa(900); if(!vivo(g)) return;
+  viaRivedi(); garageSfida();
+  if(!colpito){ dici(SP_TUT[16]); return; } /* chi non ha mai colpito: gli si ridice come si fa */
+  if(giusto){ const r = $('via').getBoundingClientRect(); manoTocca(r.left+r.width/2, r.top+r.height*.15, -96); dici(QUASI); return; }
+  indicaPezzo(CHIAVE[id].si); dici(PERCHE[id][2]);
 }
 function avanti(){ if(fase==='ritorno' || fase==='premiato'){ garageLibero(fase==='premiato'); return; } if(fase!=='avanti') return; liv++; apriSfida(); }
 let dopoPremio = null, premioPartito = false;
@@ -864,8 +1019,11 @@ let manoAnim = null;
 /* la punta del dito tocca (x,y) dello schermo: arriva dall'alto, tocca due volte, ripete */
 function manoTocca(x, y, giro = -70){
   manoBox.style.transform = 'rotate('+giro+'deg)';
-  manoBox.style.left = (x-2)+'px'; manoBox.style.top = (y-62)+'px'; manoBox.style.display = 'block'; if(manoAnim) manoAnim.cancel();
-  manoAnim = manoBox.animate([{translate:'26px -70px'},{translate:'0px 0px',offset:.4},{translate:'10px -26px',offset:.55},{translate:'0px 0px',offset:.7},{translate:'0px 0px'}], {duration:1100, iterations:Infinity});
+  /* il centro del polpastrello, misurato sull'immagine, sta a (10.5,62) e il giro è attorno a (2,62): quel punto va sul bersaglio */
+  const a = giro*Math.PI/180;
+  manoBox.style.left = (x-(2+8.5*Math.cos(a)))+'px'; manoBox.style.top = (y-(62+8.5*Math.sin(a)))+'px'; manoBox.style.display = 'block'; if(manoAnim) manoAnim.cancel();
+  const su = giro>0 ? -.4 : 1; /* mano da sotto: arriva dal basso */
+  manoAnim = manoBox.animate([{translate:'26px '+(-70*su)+'px'},{translate:'0px 0px',offset:.4},{translate:'10px '+(-26*su)+'px',offset:.55},{translate:'0px 0px',offset:.7},{translate:'0px 0px'}], {duration:1100, iterations:Infinity});
 }
 function manoVia(){ manoBox.style.display = 'none'; if(manoAnim){ manoAnim.cancel(); manoAnim = null; } }
 function manoPavimento(x, z){ const v = new THREE.Vector3(x, 0.07, z).project(cam); manoTocca((v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight); }
@@ -942,11 +1100,13 @@ async function confronto(g){
     io.position.set(-1.3,0,0.6); nem.position.set(3.4,0,0.6); nem.userData.root.rotation.y = -Math.PI; };
   const scena = con => { let t = 0, colpito = false; scenetta = dt => { t += dt; const va = Math.min(1,t/0.6), dopo = Math.min(1, Math.max(0,t-0.6)/0.7);
     if(t>=0.6 && !colpito){ colpito = true; scoppio(0,1.2,1.4,18,.9); clang(.8); scossa = .3; }
-    if(!con){ nem.position.x = 3.4-va*3.4 - dopo*2.6; io.position.x = -1.3 - dopo*2.6; io.rotation.z = dopo*0.25; }
-    else { const spinge = k==='small' ? 2.6 : k==='knob' ? 1.6 : 0.2; nem.position.x = 3.4-va*3.4 + dopo*(k==='plate'?3:spinge); io.position.x = -1.3 + dopo*(k==='plate'?-0.2:spinge); }
+    const fin = tocca(), arriva = 3.4-va*(3.4-fin);
+    if(!con){ nem.position.x = arriva - dopo*2.6; io.position.x = -1.3 - dopo*2.6; io.rotation.z = dopo*0.25; }
+    else { const spinge = k==='small' ? 2.6 : k==='knob' ? 1.6 : 0.2; nem.position.x = arriva + dopo*(k==='plate'?3:spinge); io.position.x = -1.3 + dopo*(k==='plate'?-0.2:spinge); }
     if(t>1.2) segno(con); }; };
-  metti(disegno({})); const v0 = dici(SP_TUT[14]); scena(false); if(!await nellaScena(3000,g)) return false; await v0; if(!vivo(g)) return false;
-  segno(null); metti(disegno(mio)); scena(true); const v = dici(SP_TUT[15]).then(()=>{ if(vivo(g)) return dici(DICE[k]); }); if(!await nellaScena(2800,g)) return false; await v; if(!vivo(g)) return false;
+  const tocca = () => -1.3 + muso({forma:forma(disegno(con_ ? mio : {}))}) + muso({forma:forma({},0.85)});
+  let con_ = false; metti(disegno({})); const v0 = dici(SP_TUT[14]); scena(false); if(!await nellaScena(3000,g)) return false; await v0; if(!vivo(g)) return false;
+  segno(null); con_ = true; metti(disegno(mio)); scena(true); const v = dici(SP_TUT[15]).then(()=>{ if(vivo(g)) return dici(DICE[k]); }); if(!await nellaScena(2800,g)) return false; await v; if(!vivo(g)) return false;
   await dici(SP_TUT[{small:11, plate:12, knob:13}[k]]);
   scenetta = null; segno(null); return vivo(g);
 }
@@ -994,14 +1154,14 @@ function bottoniOfficina(){
 const accesi = () => $('officina').querySelectorAll('button').forEach(b=>b.classList.toggle('messo', mio[TIPO[b.dataset.k]]===b.dataset.k));
 function cambia(k){
   if(fase!=='garage' || (modo!=='libero' && modo!=='sfida')) return;
-  ++giro; zitta(); indica(null); const t = TIPO[k], togli = mio[t]===k; if(togli) delete mio[t]; else mio[t] = k;
+  ++giro; zitta(); indica(null); manoVia(); document.querySelectorAll('#officina .luce').forEach(b=>b.classList.remove('luce')); $('via').classList.add('luce'); const t = TIPO[k], togli = mio[t]===k; if(togli) delete mio[t]; else mio[t] = k;
   localStorage.setItem('arena-mio', JSON.stringify(mio)); accesi(); mettiInGarage(togli ? null : t); if(togli) tono(200,.15,'square',.3); else dici(DICE[k]);
 }
 function lottaLibera(){
   ++giro; zitta(); const s = SFIDE[rivale++ % SFIDE.length]; ring(); pavMat.map = TEX[s.pav||'ferro']; io = robot(BLU, disegno(mio)); scene.add(io); mettiNemicoNuovo(s);
   S = scontro(s.id, mio); posa(io,S.p,0,0); posa(nem,S.e,0,0); fase = 'lotta'; fuoco = 0.9; tifo = 0.9; mostraComandi(); $('colpo').classList.add('luce'); tono(220,.5,'sawtooth',.4,660);
 }
-function mettiNemicoNuovo(s){ nem = robot(ROSSO, {testa:s.testa}, true); nem.scale.setScalar(s.scala); scene.add(nem); }
+function mettiNemicoNuovo(s){ const n = NEMICI[s.id]; nem = robot(ROSSO, {testa:n.testa}, true); nem.scale.setScalar(n.scala); scene.add(nem); }
 
 /* ---------- apertura: meno di 8 secondi, i tempi non aspettano la voce ---------- */
 function detta(t){ voce(t); }
@@ -1009,6 +1169,7 @@ function intro(poi){
   const g = ++giro; puliscoUI(); zitta(); puliscoStrisce(); pavMat.map = TEX.ferro; fase = 'intro'; S = null; via(io); via(nem); $('tappe').innerHTML = '';
   io = robot(BLU, {plate:'plate', saw:'smallsaw'}); nem = robot(ROSSO, {testa:'martello'}, true); scene.add(io); scene.add(nem);
   const a = corpo({x:-9.5, z:0.5, a:0}), b = corpo({x:9.5, z:0.5, a:Math.PI});
+  const scontrati = (muso({forma:forma({saw:'smallsaw'})}) + muso({forma:forma({testa:'martello'})}))/2; /* si fermano muso contro muso */
   let t = 0, n = 0; vista('volo', true); tifo = 1; fuoco = 1.2;
   const passi = [
     [0, ()=>{ $('titolo').style.display='block'; vista('arena'); detta(SP_TUT[0]); }],
@@ -1024,7 +1185,7 @@ function intro(poi){
     const botta = T_CONTO+2.3;
     for(const [r,v,s] of [[a,io,-1],[b,nem,1]]){
       /* entrano rombando, si fermano al conto, al VIA si lanciano */
-      if(t<botta){ const x = t<T_CONTO ? 9.5-Math.min(1,t/1.2)*4 : t<T_CONTO+1.8 ? 5.5 : 5.5-(t-T_CONTO-1.8)/0.5*4.2; r.vx = (s*x-r.x)/Math.max(dt,0.001); r.x = s*x; r.spinta = 1; }
+      if(t<botta){ const x = t<T_CONTO ? 9.5-Math.min(1,t/1.2)*4 : t<T_CONTO+1.8 ? 5.5 : 5.5-(t-T_CONTO-1.8)/0.5*(5.5-scontrati); r.vx = (s*x-r.x)/Math.max(dt,0.001); r.x = s*x; r.spinta = 1; }
       else { r.x += r.vx*dt; r.vx *= Math.pow(0.1,dt); r.vy -= 18*dt; r.y = Math.max(0, r.y+r.vy*dt); r.botta = 0.8; }
       posa(v, r, t, dt);
     }
@@ -1157,11 +1318,23 @@ window.PREMIAZIONE = (badge, base) => {
   setTimeout(()=>{ v.remove(); if(dopoPremio) dopoPremio(); }, 12500);
   return true;
 };
+/* collisioni: di quanto ogni disegno esce dal suo ingombro fisico (fino all'altezza del corpo); per le prove */
+window.__ingombri = () => {
+  const fuoriDa = (P,x,z) => Math.min(...P.map(q => { let d = -1e9; for(let i=0;i<q.length;i++){ const u=q[i], v=q[(i+1)%q.length], l=Math.hypot(v[0]-u[0],v[1]-u[1]); d = Math.max(d, ((x-u[0])*(v[1]-u[1])-(z-u[1])*(v[0]-u[0]))/l); } return d; }));
+  const misura = (vis, P) => { let male = 0, chi = ''; vis.updateMatrixWorld(true); const v = new THREE.Vector3();
+    vis.traverse(o => { if(!o.isMesh) return; const a = o.geometry.attributes.position; for(let i=0;i<a.count;i++){ v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld); if(v.y>1.75) continue; const d = fuoriDa(P, v.x, v.z); if(d>male){ male = d; chi = o.geometry.type+' '+v.x.toFixed(2)+','+v.y.toFixed(2)+','+v.z.toFixed(2); } } });
+    return {male:+male.toFixed(2), chi}; };
+  const out = {};
+  for(const k of [null,'small','big','plate','knob','smooth','low','high','wide','narrow','bumper','smallsaw','bigsaw','hammer','wedge','lance']){
+    const m = k ? {[TIPO[k]]:k} : {}; m.wheel ||= 'smooth'; out['blu '+k] = misura(robot(BLU, disegno(m)), mioCorpo(m,'ferro').forma); }
+  for(const [id,n] of Object.entries(NEMICI)){ const r = robot(ROSSO, {testa:n.testa}, true); r.scale.setScalar(n.scala); out['rosso '+id] = misura(r, forma({testa:n.testa}, n.scala)); }
+  return out;
+};
 /* solo lo sfondo, senza robot: per tools/controlla-sfondo.py */
 window.__sfondo = () => { const v = [io,nem,freccia,bersaglio,mira].map(o=>o&&o.visible); [io,nem,freccia,bersaglio,mira].forEach(o=>o&&(o.visible=false)); R.render(scene,cam); const u = R.domElement.toDataURL(); [io,nem,freccia,bersaglio,mira].forEach((o,i)=>o&&(o.visible=v[i])); return [u]; };
 window.__arena = {
   stato:()=>({fase, liv, errori, scelta, mio:S&&S.p.hp, suo:S&&S.e.hp, meta:S&&S.meta, p:S&&{x:S.p.x,z:S.p.z,th:S.p.th}, e:S&&{x:S.e.x,z:S.e.z,stato:S.e.stato}, pronto:S&&pronto(S.p)}),
-  combatti, colpisci, avanti, vai, monta, cambia, schermo:(x,z)=>{ const v = new THREE.Vector3(x,0.07,z).project(cam); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight]; }, livello:n=>{ liv = n; $('inizio').style.display='none'; audioOn(); apriSfida(); }, garage:n=>{ $('inizio').style.display='none'; audioOn(); n ? garageTut(n) : garageLibero(); }
+  combatti, colpisci, avanti, vai, monta, cambia, perdi:()=>{ S.p.dati ||= 1; S.p.hp = 0; }, /* per le foto delle sconfitte */ schermo:(x,z)=>{ const v = new THREE.Vector3(x,0.07,z).project(cam); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight]; }, livello:n=>{ liv = n; $('inizio').style.display='none'; audioOn(); apriSfida(); }, garage:n=>{ $('inizio').style.display='none'; audioOn(); n ? garageTut(n) : garageLibero(); }
 };
 /* per tools/controlla-vignette-giochi.py: l'unica scritta in un riquadro disegnato e' il tasto SPAZIO */
 window.__vignette = scan => { const c = $('colpo'), v = c.style.display; c.style.display = 'block'; const err = scan('tasto SPAZIO'); c.style.display = v; return err; };
