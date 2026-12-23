@@ -533,7 +533,7 @@ function robot(colore, pezzi={}, arrabbiato=false){
   const u = {root, corpo, ruote:[], lama:null, ingranaggi:[], stacca:[], occhi:null, martello:null, pz:{}};
   const segna = (t, o) => { (u.pz[t] ||= []).push(o); return o; };
   box(2.2,0.8,1.5, body, 0,0.8,0, corpo, 0.2); box(2.3,0.13,1.56, ORO(), 0,0.45,0, corpo, 0.03);
-  const testa = new THREE.Group(); corpo.add(testa); u.stacca.push(testa);
+  const testa = u.testa = new THREE.Group(); corpo.add(testa); u.stacca.push(testa);
   box(1.3,0.6,1.15, body, -0.2,1.45,0, testa, 0.22); box(0.2,0.3,0.9, DARK(), 0.47,1.48,0, testa);
   const occhio = glow(colore===BLU?0x6ffcff:0xffd400); u.occhi = [];
   for(const z of [-0.22,0.22]){ const e = box(0.08,0.24,0.32, occhio, 0.57,1.5,z, testa, 0.03); u.occhi.push(e); if(arrabbiato) e.rotation.x = z>0? -0.35:0.35; }
@@ -566,6 +566,7 @@ function robot(colore, pezzi={}, arrabbiato=false){
     const c = mesh(geo('cuneo', () => new THREE.ExtrudeGeometry(s,{depth:1.6,bevelEnabled:false})), t==='rampa'?ORO():STEEL(), 1.12,0.12,-0.8, corpo); if(t!=='rampa') segna('arma', c); }
   if(pezzi.wedge==='wall'){ segna('arma', box(0.2,1.3,1.9, FERRO(), 1.25,0.85,0, corpo)); for(const z of [-0.6,0,0.6]) segna('arma', ball(0.08,ORO(), 1.36,0.85,z, corpo)); }
   if(pezzi.hammer){ const b = martelletto(); b.position.set(-0.1,1.8, pezzi.weight==='high'?0.75:0); b.rotation.z = 1.1; corpo.add(b); u.martello = b; segna('arma', b); }
+  u.pancia = Math.max(0, new THREE.Box3().setFromObject(corpo, true).min.y); /* misurato da fermo, a terra */
   const base = new THREE.Group(), perno = new THREE.Group(); base.add(perno); perno.add(root); base.userData = Object.assign(u, {base, perno});
   return base;
 }
@@ -875,12 +876,14 @@ async function apriSfida(){
   const s = SFIDE[liv]; prepara(null);
   
   garageSfida(); /* subito: la voce non ferma la scena */
+  racconta(async () => {
   if(s.torneo){ await dici(F.torneo); if(!vivo(g)) return; }
   /* Valerio 23/12/2026: «non si capisce chi è schiacciasassi, devi indicarlo con una freccia» */
   indica(nem, Math.min(3.3, new THREE.Box3().setFromObject(nem).max.y + 0.8)); /* piu' in alto esce dallo schermo */
   await dici(s.nemico); if(!vivo(g)) return;
   indica(null);
-  dici(F.scegli);
+  await dici(F.scegli);
+  });
 }
 function treNemici(vinti){ const t = SFIDE.map((s,i)=>/^t\d/.test(s.id)?i:-1).filter(i=>i>=0); if(!t.includes(liv)) return; $('tre').innerHTML = t.map(i=>`<svg viewBox="-6 -4 52 42" class="${i<vinti?'fatto':''}">${bot(0,2).replace(/#1e88ff/g,'#e5342b')}</svg>`).join(''); $('tre').style.display = 'flex'; }
 function cartello(){ const v = new THREE.Vector3(nem.position.x, 3.4, nem.position.z).project(cam), c = $('pericolo'); c.innerHTML = tratto(PERICOLO[SFIDE[liv].id]).replace('0 0 120 56', /^(t1|t2|wheel|wedge)$/.test(SFIDE[liv].id) ? '0 0 120 56' : '20 0 80 56'); c.style.left = (v.x+1)/2*innerWidth+'px'; c.style.top = ((1-v.y)/2*innerHeight-24)+'px'; c.style.display = 'block'; }
@@ -982,10 +985,12 @@ function rivediColpo(){
   };
 }
 const viaRivedi = () => { if(fase==='rivedi') scenetta = null; forza.visible = false; };
-/* col puntatore fermo su un pezzo il gioco dice che cos'è; la narrazione in corso si ferma, così non lo copre */
-let attesaSopra = 0;
+/* Valerio 23/12/2026: la spiegazione del garage finisce sempre; il nome del pezzo aspetta, poi risponde subito */
+let attesaSopra = 0, spiega = -1;
+async function racconta(f){ const g = giro; spiega = g; await f(); if(spiega===g) spiega = -1; }
 function diceSopra(b, k){
-  b.onpointerenter = () => { clearTimeout(attesaSopra); attesaSopra = setTimeout(() => { if(fase!=='garage' || !b.isConnected) return; ++giro; zitta(); dici(SOPRA[k] || DICE[k]); }, 250); };
+  const prova = () => { if(fase!=='garage' || !b.isConnected) return; if(spiega===giro){ attesaSopra = setTimeout(prova, 200); return; } ++giro; zitta(); dici(SOPRA[k] || DICE[k]); };
+  b.onpointerenter = () => { clearTimeout(attesaSopra); attesaSopra = setTimeout(prova, 250); };
   b.onpointerleave = () => clearTimeout(attesaSopra);
 }
 /* nel garage la mano indica il pezzo da montare */
@@ -1005,9 +1010,9 @@ async function sconfitta(g){
   await dici(giusto ? F['p_'+come] : PERCHE[id][1], 'male'); if(!vivo(g)) return;
   await attesa(900); if(!vivo(g)) return;
   viaRivedi(); garageSfida();
-  if(!colpito){ dici(SP_TUT[16]); return; } /* chi non ha mai colpito: gli si ridice come si fa */
-  if(giusto){ const r = $('via').getBoundingClientRect(); manoTocca(r.left+r.width/2, r.top+r.height*.15, -96); dici(QUASI); return; }
-  indicaPezzo(CHIAVE[id].si); dici(PERCHE[id][2]);
+  if(!colpito){ racconta(() => dici(SP_TUT[16])); return; } /* chi non ha mai colpito: gli si ridice come si fa */
+  if(giusto){ const r = $('via').getBoundingClientRect(); manoTocca(r.left+r.width/2, r.top+r.height*.15, -96); racconta(() => dici(QUASI)); return; }
+  indicaPezzo(CHIAVE[id].si); racconta(() => dici(PERCHE[id][2]));
 }
 function avanti(){ if(fase==='ritorno' || fase==='premiato'){ garageLibero(fase==='premiato'); return; } if(fase!=='avanti') return; liv++; apriSfida(); }
 let dopoPremio = null, premioPartito = false;
@@ -1090,7 +1095,7 @@ function garageTut(n){
   const tre = n===1 ? ['small','plate','knob'] : ['smallsaw','wedge','hammer'];
   mettiPiedi(tre);
   for(const k of tre){ const b = document.createElement('button'); b.className='b luce'; b.dataset.k = k; b.setAttribute('aria-label', DICE[k]); b.innerHTML = `<img alt="" src="${miniatura(k)}">${tratto(COSA[k])}`; b.onclick = () => monta(k); diceSopra(b, k); $('scelte').appendChild(b); }
-  (async () => { if(n===1){ await dici(SP_TUT[2]); if(!vivo(g)) return; await dici(SP_TUT[3]); } else await dici(SP_TUT[8]); if(!vivo(g)) return; await dici(F.scegli); })();
+  racconta(async () => { if(n===1){ await dici(SP_TUT[2]); if(!vivo(g)) return; await dici(SP_TUT[3]); } else await dici(SP_TUT[8]); if(!vivo(g)) return; await dici(F.scegli); });
 }
 function monta(k){
   if(fase!=='garage' || modo==='libero') return;
@@ -1159,7 +1164,7 @@ function garageLibero(saluta){
   const g = ++giro; puliscoUI(); zitta(); modo = 'libero'; fase = 'garage'; liv = SFIDE.length; tappe(PASSI); scenaGarage(); mio = leggi('arena-mio');
   mettiInGarage(); mettiPiedi(['small','plate','hammer','knob']);
   bottoniOfficina(); $('via').classList.add('lato','luce'); $('via').style.display='block';
-  if(saluta) (async () => { await dici(F.tuo); if(!vivo(g)) return; await dici(F.prova); })(); else dici(F.prova);
+  racconta(async () => { if(saluta){ await dici(F.tuo); if(!vivo(g)) return; } await dici(F.prova); });
 }
 function bottoniOfficina(){
   for(const gruppo of BANCO){ const d = document.createElement('div'); for(const k of gruppo){ const b = document.createElement('button'); b.className='b'; b.dataset.k = k; b.setAttribute('aria-label', DICE[k]); b.innerHTML = faccia(k); b.onclick = () => cambia(k); diceSopra(b, k); d.appendChild(b); } $('officina').appendChild(d); }
@@ -1220,11 +1225,22 @@ const mira = bersaglioCarica();
 const fumi = [...Array(36)].map(()=>{ const o = new THREE.Mesh(geo('fumo',()=>new THREE.SphereGeometry(0.2,8,6)), new THREE.MeshBasicMaterial({color:0x888c96, transparent:true, opacity:0.5, depthWrite:false})); o.visible=false; scene.add(o); return {o,t:0}; });
 let ifu = 0;
 function sbuffo(x,y,z,colore){ const f = fumi[ifu++%fumi.length]; f.o.position.set(x+Math.random()*0.5-0.25,y,z+Math.random()*0.5-0.25); f.o.material.color.setHex(colore); f.o.visible = true; f.t = 0.9; }
-/* un pezzo del robot si stacca e vola, con gravità e rimbalzi */
+/* un pezzo del robot si stacca e vola, con gravità e rimbalzi. Valerio 23/12/2026: niente resta sospeso:
+   si gira attorno al centro di ciò che si vede e a terra ci arriva il suo punto più basso, non il punto di aggancio */
+const scatola = new THREE.Box3();
+function detrito(o, v, w){ const p = new THREE.Group(); scatola.setFromObject(o, true).getCenter(p.position); scene.add(p); p.attach(o); detriti.push({o:p, v, w, pezzo:o, sottile:latoSottile(o)}); }
+/* l'asse (del pezzo) lungo cui è più basso: è quello che da fermo guarda in su */
+function latoSottile(o){ const tot = new THREE.Box3(), inv = o.matrixWorld.clone().invert(), m4 = new THREE.Matrix4(), d = new THREE.Vector3();
+  o.traverse(c=>{ if(!c.isMesh) return; c.geometry.computeBoundingBox(); tot.union(c.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv, c.matrixWorld))); });
+  tot.getSize(d); return d.x<=d.y && d.x<=d.z ? new THREE.Vector3(1,0,0) : d.y<=d.z ? new THREE.Vector3(0,1,0) : new THREE.Vector3(0,0,1); }
+function corica(d, k){ const a = d.sottile.clone().applyQuaternion(d.pezzo.getWorldQuaternion(new THREE.Quaternion())), su = new THREE.Vector3(0, a.y<0 ? -1 : 1, 0);
+  d.o.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(a, su).multiply(d.o.quaternion), k); }
 function stacca(vis, n){
-  const u = vis.userData, o = u.stacca[n-1]; if(!o) return; scene.attach(o);
-  detriti.push({o, v:new THREE.Vector3(Math.random()*5-2.5, 5+Math.random()*3, 1+Math.random()*3), w:new THREE.Vector3(Math.random()*9-4, Math.random()*9-4, Math.random()*9-4)});
-  if(n>=2){ const r = u.ruote[n-2]; if(r){ scene.attach(r); detriti.push({o:r, v:new THREE.Vector3(Math.random()*6-3, 4+Math.random()*3, 2+Math.random()*2), w:new THREE.Vector3(2,0,9)}); u.ruote.splice(n-2,1); } }
+  const u = vis.userData, o = u.stacca[n-1]; if(!o || o.userData.caduto) return; o.userData.caduto = true;
+  if(o===u.testa){ if(u.martello) u.martello.position.y = 1.28; for(const q of u.pz.weight||[]) if(q.position.y>1.9) q.position.y -= 0.55; } /* martello e peso alto poggiavano sulla testa */
+  if((u.pz.plate||[]).includes(o) && o.position.z>0) for(const q of u.pz.gear||[]) q.position.z = 0.86; /* gli ingranaggi tornano contro il telaio */
+  detrito(o, new THREE.Vector3(Math.random()*5-2.5, 5+Math.random()*3, 1+Math.random()*3), new THREE.Vector3(Math.random()*9-4, Math.random()*9-4, Math.random()*9-4));
+  if(n>=2){ const r = u.ruote[n-2]; if(r){ detrito(r, new THREE.Vector3(Math.random()*6-3, 4+Math.random()*3, 2+Math.random()*2), new THREE.Vector3(2,0,9)); u.ruote.splice(n-2,1); } }
 }
 const visDi = r => r===S.p ? io : nem;
 function reagisci(ev){
@@ -1252,7 +1268,7 @@ function posa(vis, r, t, dt){
   u.perno.setRotationFromAxisAngle(asse.set(r.nz, 0, -r.nx).normalize(), r.th);
   u.root.position.set(-r.nx*r.mezza/k, 0, -r.nz*r.mezza/k); u.root.rotation.y = -r.a;
   const c = u.corpo;
-  c.position.y = r.giu ? -0.1 : Math.abs(Math.sin(t*9))*0.035*(0.3+(r.spinta||0));
+  c.position.y = r.giu ? -0.1 : u.ruote.length<=2 ? -u.pancia : Math.abs(Math.sin(t*9))*0.035*(0.3+(r.spinta||0)); /* senza ruote il telaio si posa */
   c.position.x = r.stato==='avviso' && r===S.e ? Math.sin(t*50)*0.07 : 0;
   c.rotation.z = r.y>0.05 ? Math.sin(t*18)*0.12 : r.botta>0.6 ? Math.sin(t*45)*0.1 : 0;
   if(dt){
@@ -1307,7 +1323,8 @@ function ciclo(){
     if(io) posa(io, S.p, t, dt); if(nem) posa(nem, S.e, t, dt);
   }
   for(const d of detriti){ d.v.y -= 18*dt; d.o.position.addScaledVector(d.v, dt); d.o.rotation.x += d.w.x*dt; d.o.rotation.y += d.w.y*dt; d.o.rotation.z += d.w.z*dt;
-    if(d.o.position.y<0.2){ d.o.position.y = 0.2; d.v.y = Math.abs(d.v.y)*0.4; d.v.x *= 0.7; d.v.z *= 0.7; d.w.multiplyScalar(0.7); } }
+    const sotto = scatola.setFromObject(d.o, true).min.y;
+    if(sotto<0){ d.o.position.y -= sotto; d.v.y = d.v.y < -1.5 ? -d.v.y*0.4 : 0; d.v.x *= 0.7; d.v.z *= 0.7; d.w.multiplyScalar(0.7); if(!d.v.y) corica(d, Math.min(1,dt*8)); } }
   for(const f of fumi){ if(f.t<=0) continue; f.t -= dt; f.o.position.y += dt*1.1; f.o.scale.setScalar(1+(0.9-f.t)*2); f.o.material.opacity = f.t*0.5; if(f.t<=0) f.o.visible = false; }
   if(freccia.visible && sopra) freccia.position.set(sopra.position.x, sopraAlta + Math.sin(t*5)*0.18, sopra.position.z);
   if(bersaglio.visible) bersaglio.scale.setScalar(1+Math.sin(t*8)*0.12);
